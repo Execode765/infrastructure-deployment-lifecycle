@@ -1,2 +1,56 @@
-# Infrastructure-Deployment-Lifecycle
-Physical IT infrastructure planning, acquisition, deployment, asset management, troubleshooting, modernization, and lifecycle management within an evolving homelab environment.
+# Infrastructure Deployment Lifecycle
+
+Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
+
+> **Status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been selected for acquisition; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
+
+## Purpose and repository boundaries
+
+This repository is the source of truth for **physical hardware and its lifecycle**. The companion [Local LLM Infrastructure Lab](https://github.com/Execode765/local-llm-infrastructure-lab) is the source of truth for **experiments, commands, benchmarks, findings and lab verification**. When an experiment runs on one of these assets, link to its asset documentation here instead of copying the hardware history into the lab report.
+
+## Current tracked work
+
+| Workstream | Document | Verified status |
+| --- | --- | --- |
+| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Model selected; purchase/delivery and physical compatibility verification pending |
+| Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial successful POST and Windows boot documented; root cause/stability not proven; further restoration deferred |
+| Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
+| Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
+| Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
+
+## Lifecycle methodology
+
+1. **Requirements and planning:** Define the learning or operational goal, scope, constraints and success criteria.
+2. **Research and compatibility:** Verify rack dimensions, interfaces, clearances, electrical needs, cooling, alternatives and total acquisition costs.
+3. **Approval and acquisition:** Record a decision separately from an order or a completed purchase; no unapproved expansion.
+4. **Receiving and inspection:** Inventory delivered hardware and accessories, check condition, and collect evidence without publishing serial numbers.
+5. **Installation:** Capture cabling, mounting, power, safe changes and configuration baselines.
+6. **Validation:** Record actual observations, pass/fail criteria, remaining unknowns and rollback methods.
+7. **Operations and maintenance:** Track faults, repair, monitoring, changes and lifecycle costs.
+8. **Upgrade, reuse or retirement:** Protect data, document disposal and close the asset record.
+
+**Build → Test → Understand → Document → Verify.** Preserve the distinction between observed evidence, hypotheses, planned work and completed validation.
+
+## Working guardrails
+
+- Research is not project authorization. Acquisition of an enclosure is not authorization to fill it with new equipment.
+- A sale is a reason to research, not a reason to purchase.
+- Never delegate the competency you are actively trying to develop; delegate repetitive surrounding work.
+- Lab 04 of the Local LLM Infrastructure Lab remains the next technical priority. This new repository is an administrative improvement, not a roadmap change.
+- Public portfolio: do not publish credentials, serial numbers, private network addresses/configuration details, recovery data, account numbers or employer-specific infrastructure information.
+- Do not manufacture test evidence or retroactively mark work complete. Preserve historical source reports and explicitly identify uncertainties.
+
+## Repository organization
+
+- `01-planning/` — Scope, requirements, salvage feasibility and decisions
+- `02-asset-inventory/` — Provisional, privacy-safe equipment register
+- `03-hardware-acquisition/` — Compatibility and procurement decision records
+- `04-physical-deployment/` — Rack and desktop restoration records
+- `05-network-infrastructure/`, `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
+- `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/`, `10-architecture-diagrams/` — Created when actual work warrants them
+
+## Migration provenance
+
+The [Striker recovery document](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) and [hardware salvage document](01-planning/hardware-salvage-and-repurposing.md) were transferred verbatim from the Local LLM Infrastructure Lab. The source repository retains Git history; links there are redirected to this repository. Source spelling of “Striker” is retained as documented.
+
+**Operating decision (2026-12-06):** Keep physical build-outs here and experiments in the lab repository. No new lab, procurement, repair or GPU investment has been authorized by this documentation work.
