@@ -2,7 +2,7 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been selected for acquisition; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
+> **Status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
 ## Purpose and repository boundaries
 
@@ -12,8 +12,9 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 | Workstream | Document | Verified status |
 | --- | --- | --- |
-| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Model selected; purchase/delivery and physical compatibility verification pending |
+| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Ordered; delivery and physical compatibility verification pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial successful POST and Windows boot documented; root cause/stability not proven; further restoration deferred |
+| Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | Purchase reported; receipt, installation and compatibility pending |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
