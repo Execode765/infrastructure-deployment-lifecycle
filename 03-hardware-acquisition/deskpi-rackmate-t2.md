@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-12-06  
 **Model:** DeskPi RackMate T2, 12U, 10-inch rack (DP-0048)  
-**State:** Selected for acquisition. **No order confirmation, delivery, assembly or physical inspection evidenced in this repository.**
+**State:** Ordered and in transit per owner report on 2026-12-06. Approximate acquisition cost US $160 (owner report; receipt not reviewed). Delivery, assembly and physical inspection remain unverified.
 
 ## Rationale
 
