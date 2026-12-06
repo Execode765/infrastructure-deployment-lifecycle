@@ -52,7 +52,7 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 ## Repository organization
 
-- `01-planning/` — Scope, requirements, salvage feasibility and decisions
+- `01-planning/` — Scope, requirements, salvage feasibility and decisions; [MiniRackBuilder planning workspace](01-planning/mini-rack-builder.md)
 - `02-asset-inventory/` — Provisional, privacy-safe equipment register
 - `03-hardware-acquisition/` — Compatibility and procurement decision records
 - `04-physical-deployment/` — Rack and desktop restoration records
