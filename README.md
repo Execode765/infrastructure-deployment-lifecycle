@@ -41,6 +41,15 @@ This repository is the source of truth for **physical hardware and its lifecycle
 - Public portfolio: do not publish credentials, serial numbers, private network addresses/configuration details, recovery data, account numbers or employer-specific infrastructure information.
 - Do not manufacture test evidence or retroactively mark work complete. Preserve historical source reports and explicitly identify uncertainties.
 
+## Public documentation and pricing standard
+
+**Document the infrastructure, not the individual's finances.**
+
+- Document hardware specifications, acquisition rationale, installation, troubleshooting and validation with evidence.
+- Pricing is optional. Prefer approximate public market prices only when relevant to an engineering decision; omit personal purchase costs by default.
+- Exclude personal financial information, financing arrangements, payment schedules, receipts, account information and serial numbers from public documentation.
+- Keep private acquisition records separate from the public engineering portfolio.
+
 ## Repository organization
 
 - `01-planning/` — Scope, requirements, salvage feasibility and decisions
