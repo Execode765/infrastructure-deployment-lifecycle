@@ -49,6 +49,10 @@ This repository is the source of truth for **physical hardware and its lifecycle
 - `05-network-infrastructure/`, `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
 - `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/`, `10-architecture-diagrams/` — Created when actual work warrants them
 
+## Technical references
+
+- [Hardware planning resources](docs/references/hardware-planning-resources.md) — MiniRackBuilder, Project MINI RACK, and DeskPi manufacturer documentation.
+
 ## Migration provenance
 
 The [Striker recovery document](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) and [hardware salvage document](01-planning/hardware-salvage-and-repurposing.md) were transferred verbatim from the Local LLM Infrastructure Lab. The source repository retains Git history; links there are redirected to this repository. Source spelling of “Striker” is retained as documented.
