@@ -2,7 +2,6 @@
 
 **Recorded:** 2026-12-06  
 **Status:** Owner reports purchase; receipt, installation and compatibility testing not verified.  
-**Cost:** Approximately US $89 before tax, roughly $100 including tax (owner estimate; receipt not reviewed).  
 **Purpose:** Replacement enclosure for the legacy desktop rebuild, not evidence of completed restoration or a new technical milestone.
 
 ## Manufacturer specifications
