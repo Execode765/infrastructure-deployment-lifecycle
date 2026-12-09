@@ -35,11 +35,25 @@ This repository is the source of truth for **physical hardware and its lifecycle
 ## Working guardrails
 
 - Research is not project authorization. Acquisition of an enclosure is not authorization to fill it with new equipment.
-- A sale is a reason to research, not a reason to purchase.
+- Follow the Hardware Acquisition Principles below.
 - Never delegate the competency you are actively trying to develop; delegate repetitive surrounding work.
 - Lab 04 of the Local LLM Infrastructure Lab remains the next technical priority. This new repository is an administrative improvement, not a roadmap change.
 - Public portfolio: do not publish credentials, serial numbers, private network addresses/configuration details, recovery data, account numbers or employer-specific infrastructure information.
 - Do not manufacture test evidence or retroactively mark work complete. Preserve historical source reports and explicitly identify uncertainties.
+
+## Hardware Acquisition Principles
+
+All hardware acquisitions shall follow a deliberate, competency-driven approach to infrastructure development.
+
+1. **A sale is a reason to research, not a reason to purchase.**
+2. **Never purchase a component whose usefulness depends on another unapproved purchase.**
+3. **Acquire hardware to satisfy a defined technical requirement or develop a specific competency.**
+
+Infrastructure expansion should occur incrementally, allowing sufficient time for deployment, configuration, testing, troubleshooting, documentation and competency development before introducing additional complexity.
+
+Hypothetical configurations, market research and preliminary hardware evaluations do not constitute purchasing authorization.
+
+Hardware acquisition should follow demonstrated requirements rather than anticipated possibilities.
 
 ## Public documentation and pricing standard
 
