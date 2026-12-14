@@ -2,7 +2,9 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
+> **Stryker checkpoint (2026-12-13):** Chassis migration and initial BIOS validation passed; factory fan electrical verification remains inconclusive. Linux deployment is pending. See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md).
+
+> **Historical status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
 ## Purpose and repository boundaries
 
@@ -13,8 +15,8 @@ This repository is the source of truth for **physical hardware and its lifecycle
 | Workstream | Document | Verified status |
 | --- | --- | --- |
 | 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Ordered; delivery and physical compatibility verification pending |
-| Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial successful POST and Windows boot documented; root cause/stability not proven; further restoration deferred |
-| Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | Purchase reported; receipt, installation and compatibility pending |
+| Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
+| Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); peripheral integration pending |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
@@ -36,6 +38,7 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 - Research is not project authorization. Acquisition of an enclosure is not authorization to fill it with new equipment.
 - Follow the Hardware Acquisition Principles below.
+- **An unresolved peripheral should not compromise a validated subsystem.** Preserve the known-good configuration until electrical compatibility and integration risks are understood.
 - Never delegate the competency you are actively trying to develop; delegate repetitive surrounding work.
 - Lab 04 of the Local LLM Infrastructure Lab remains the next technical priority. This new repository is an administrative improvement, not a roadmap change.
 - Public portfolio: do not publish credentials, serial numbers, private network addresses/configuration details, recovery data, account numbers or employer-specific infrastructure information.
