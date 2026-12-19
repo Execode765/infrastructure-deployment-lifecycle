@@ -1,0 +1,93 @@
+# Stryker — Ubuntu Server bare-metal deployment
+
+**Session:** 2026-12-18–19 (local time)  
+**Status:** Initial OS deployment and automatic UEFI warm reboot passed. Offline commissioning checkpoint; not ready for unattended or sustained compute workloads.
+
+## Purpose and scope
+
+Repurpose the recovered desktop as an additional bare-metal Linux platform for future infrastructure and AI work, without changing the numbered Local LLM Infrastructure Lab experiments. This follows the [original recovery](striker-hardware-recovery.md) and [MUSETEX Y6 migration](musetex-y6-migration.md).
+
+## Hardware and firmware baseline
+
+| Component | Observed configuration |
+| --- | --- |
+| Chassis | MUSETEX Y6 |
+| Motherboard | MSI Z97S SLI Krait Edition (MS-7922) |
+| CPU | Intel Core i7-4790K, 4 cores / 8 threads |
+| Memory | 32 GB installed; approximately 30 GiB usable reported by Linux |
+| Display | Integrated Intel HD Graphics 4600; monitor connected to motherboard |
+| Cooling | GAMDIAS CHIONE E2-120R pump and radiator fan operational during initial checks |
+| Power | Existing approximately 735 W PSU; no PSU replacement validated |
+| Storage | Two nominal 500 GB NVMe drives in an external USB enclosure; separate USB installation media |
+
+UEFI boot selected; integrated graphics selected as primary; fast boot disabled. SATA AHCI and onboard LAN enabled. Secure Boot was disabled for initial deployment and remains a security configuration item to review. BIOS settings were retained through a reboot; retention after AC removal has not been tested.
+
+Legacy music-project storage was excluded from the installation. Its backup remains pending. The second NVMe was not selected for installation.
+
+## Installation and storage validation
+
+Ubuntu Server 26.04.1 LTS (amd64) was installed offline using separate GPT/UEFI USB installation media. The installer detected both NVMe devices through the enclosure. Guided LVM installation targeted one drive only, without disk encryption. OpenSSH was selected during installation; temporary password authentication was allowed, but service reachability and hardening are not yet verified.
+
+| Observed storage item | Result |
+| --- | --- |
+| EFI system partition | FAT32, approximately 1 GiB |
+| Boot partition | ext4, approximately 2 GiB |
+| Root logical volume | 100 GiB allocated; approximately 98 GiB usable |
+| Root usage at checkpoint | Approximately 11 GB used (12%) |
+| LVM volume group | ubuntu-vg, 462.71 GiB total |
+| Unallocated VG capacity | 362.71 GiB |
+| LVM topology | One physical volume, one logical volume |
+| Swap | 8 GiB reported; unused at checkpoint |
+| Second NVMe | Detected separately, NTFS, not mounted or allocated to the Ubuntu installation |
+
+The two disks are independent devices, not a RAID array or a single 1 TB logical volume. The USB bridge reported the same model/serial identification for both; do not assume device ordering or enclosure-reported identifiers uniquely distinguish the drives. Verify the actual target and filesystem identity before any destructive storage operation. No storage redundancy or backup was established by this installation.
+
+## Boot and read-only verification
+
+The initial F11 manual selection occurred before the final installed-system boot test. After installation, a normal reboot loaded Ubuntu automatically without manual boot-menu selection. UEFI runtime presence and the Ubuntu firmware boot entry were confirmed. Cold boot and recovery from AC power loss remain untested.
+
+| Check | Evidence / observation | Status |
+| --- | --- | --- |
+| OS and kernel identification | hostnamectl; Ubuntu Server 26.04.1 LTS | Passed |
+| Actual UEFI boot | /sys/firmware/efi present; efibootmgr shows Ubuntu boot entry first | Passed |
+| Automatic warm reboot | Ubuntu login reached without F11 intervention | Passed |
+| CPU and memory | lscpu and free -h; 4 cores / 8 threads, ~30 GiB usable, VT-x recognized | Observed |
+| Filesystems and LVM | lsblk, df -hT, sudo vgs; root, boot and EFI mounted; free VG capacity confirmed | Passed |
+| Network | Ethernet interface down; no active network connection | Deferred |
+| Service state | systemd-networkd-wait-online.service timed out; journal reviewed | Outstanding |
+| SSH | Installer selection only; remote authentication and access untested | Deferred |
+
+Read-only inspection commands used during deployment validation:
+
+```bash
+hostnamectl
+ls /sys/firmware/efi
+sudo efibootmgr -v
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+lscpu
+free -h
+df -hT
+sudo vgs
+systemctl --failed
+ip -br a
+sudo journalctl -b -u systemd-networkd-wait-online.service --no-pager
+```
+
+The network wait-online timeout is consistent with the deliberately disconnected network, but its resolution has not been demonstrated. No service masking or disabling was performed to conceal the failure.
+
+## Commissioning items remaining
+
+- Establish verified case airflow and fan electrical compatibility. The six factory fans and ARGB remain disconnected; short BIOS observations and successful OS installation are not proof of sustained cooling. The open case is a temporary inspection configuration, not a cooling qualification.
+- Resolve safe RTX 2070 power delivery: obtain the exact PSU-compatible cable or evaluate the spare 600 W PSU using its native PCIe leads. No dedicated GPU installation, driver verification, VRAM validation or inference test is claimed.
+- Establish wired networking through the managed switch; Wi-Fi installation is deferred. Recheck link, address assignment, connectivity, failed units and the network wait-online service.
+- Verify SSH and establish appropriate authentication and security controls before normal remote use; review Secure Boot and apply OS updates once connected.
+- Verify cold boot, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
+- Preserve and back up the removed legacy storage; defer second-NVMe allocation until its role is defined.
+
+## Checkpoint disposition
+
+Initial deployment is complete at the **offline, locally accessible OS baseline** only. No network commissioning, sustained load qualification, GPU compute, or Lab 04 experiment completion is claimed. The original Lab 04 roadmap remains unchanged.
+
+Evidence basis: owner-reported installation, reboot and console observations from the controlled migration session. Screenshots, device serial numbers, UUIDs, credentials and private network details are not republished here.
+
+**Build → Test → Understand → Document → Verify.**
