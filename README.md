@@ -2,7 +2,7 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Stryker checkpoint (2026-12-13):** Chassis migration and initial BIOS validation passed; factory fan electrical verification remains inconclusive. Linux deployment is pending. See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md).
+> **Stryker checkpoint (2026-12-18–19):** Chassis migration, initial BIOS validation and offline Ubuntu Server bare-metal installation passed; automatic UEFI warm reboot verified. Case fans, GPU power, wired networking and operational commissioning remain pending. See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md) and [Ubuntu deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md).
 
 > **Historical status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
@@ -17,6 +17,7 @@ This repository is the source of truth for **physical hardware and its lifecycle
 | 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Ordered; delivery and physical compatibility verification pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
 | Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); peripheral integration pending |
+| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and automatic UEFI warm reboot verified; networking, cooling qualification and GPU integration pending |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
