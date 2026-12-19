@@ -2,7 +2,7 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Stryker checkpoint (2026-12-18–19):** Chassis migration, initial BIOS validation and offline Ubuntu Server bare-metal installation passed; automatic UEFI warm reboot verified. Case fans, GPU power, wired networking and operational commissioning remain pending. See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md) and [Ubuntu deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md).
+> **Stryker checkpoint (2026-12-19):** Chassis migration, offline Ubuntu Server installation, LVM validation and automatic UEFI warm reboot passed. An intermittent cold-start failure was resolved in observed testing by connecting both supplemental power and data to the dual-NVMe USB enclosure; repeated cold-start and AC-loss recovery qualification remain pending. The planned single-enclosure OS migration remains deferred until hardware arrives. Next: [network infrastructure commissioning](05-network-infrastructure/stryker-network-commissioning.md). See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md) and [Ubuntu deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md).
 
 > **Historical status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
@@ -14,10 +14,11 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 | Workstream | Document | Verified status |
 | --- | --- | --- |
-| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Ordered; delivery and physical compatibility verification pending |
+| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Receipt reported 2026-12-11; formal inspection and physical compatibility verification pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
 | Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); peripheral integration pending |
-| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and automatic UEFI warm reboot verified; networking, cooling qualification and GPU integration pending |
+| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and warm reboot verified; powered-enclosure cold startup successful in reported testing; repeat qualification, storage migration, networking, cooling and GPU integration pending |
+| Network infrastructure | [Stryker commissioning scope](05-network-infrastructure/stryker-network-commissioning.md) | Pending physical topology, MikroTik switch commissioning, wired Ubuntu connectivity and SSH/security validation |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
@@ -74,7 +75,8 @@ Hardware acquisition should follow demonstrated requirements rather than anticip
 - `02-asset-inventory/` — Provisional, privacy-safe equipment register
 - `03-hardware-acquisition/` — Compatibility and procurement decision records
 - `04-physical-deployment/` — Rack and desktop restoration records
-- `05-network-infrastructure/`, `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
+- `05-network-infrastructure/` — [Stryker network commissioning scope](05-network-infrastructure/stryker-network-commissioning.md)
+- `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
 - `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/`, `10-architecture-diagrams/` — Created when actual work warrants them
 
 ## Technical references

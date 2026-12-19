@@ -1,7 +1,7 @@
 # Stryker — Ubuntu Server bare-metal deployment
 
 **Session:** 2026-12-18–19 (local time)  
-**Status:** Initial OS deployment and automatic UEFI warm reboot passed. Offline commissioning checkpoint; not ready for unattended or sustained compute workloads.
+**Status:** Initial OS deployment, LVM validation and automatic UEFI warm reboot passed. Powered-enclosure cold start succeeded in reported follow-up testing. Offline commissioning checkpoint; not ready for unattended or sustained compute workloads.
 
 ## Purpose and scope
 
@@ -44,7 +44,7 @@ The two disks are independent devices, not a RAID array or a single 1 TB logical
 
 ## Boot and read-only verification
 
-The initial F11 manual selection occurred before the final installed-system boot test. After installation, a normal reboot loaded Ubuntu automatically without manual boot-menu selection. UEFI runtime presence and the Ubuntu firmware boot entry were confirmed. Cold boot and recovery from AC power loss remain untested.
+The initial F11 manual selection occurred before the final installed-system boot test. After installation, a normal reboot loaded Ubuntu automatically without manual boot-menu selection. UEFI runtime presence and the Ubuntu firmware boot entry were confirmed. At the initial checkpoint, cold boot and recovery from AC power loss had not been tested. Subsequent cold-start testing is recorded below; cold-start repeatability and AC-loss recovery remain unqualified.
 
 | Check | Evidence / observation | Status |
 | --- | --- | --- |
@@ -75,13 +75,30 @@ sudo journalctl -b -u systemd-networkd-wait-online.service --no-pager
 
 The network wait-online timeout is consistent with the deliberately disconnected network, but its resolution has not been demonstrated. No service masking or disabling was performed to conceal the failure.
 
+## Cold-start investigation and corrective action (2026-12-19)
+
+- Symptom: automatic cold startup intermittently reached the EFI shell rather than Ubuntu when using the dual-NVMe USB enclosure.
+- Recovery: Ctrl+Alt+Delete from the EFI shell restored boot in reproduced testing.
+- Corrective action: connect the enclosure's supplemental power cable as well as its data cable. The owner then pressed the system power button and Ubuntu booted automatically.
+- Disposition: the observed boot issue is operationally resolved with both connections present. The result supports inadequate enclosure power with the previous connection arrangement as the cause; no electrical measurements, detailed USB/UEFI enumeration analysis, repeated cold-start qualification or AC-loss recovery testing are claimed.
+- Operating requirement: while the dual enclosure is in use, connect both power and data.
+
+### Approved storage configuration — pending arrival and validation
+
+| Role | Planned hardware |
+| --- | --- |
+| Ubuntu boot | Existing 500 GB NVMe moved from the dual enclosure into the ordered single-NVMe enclosure |
+| Spare storage | Existing second 500 GB NVMe plus ordered 1 TB NVMe in the powered dual enclosure (1.5 TB aggregate nominal capacity across two independent devices) |
+
+The single enclosure and the 1 TB NVMe are ordered; receipt, installation, mounting, reallocation and post-migration verification are not yet established. The 1.5 TB figure is nominal aggregate capacity, not a combined volume, RAID array or backup. Verify drive identity and preserve existing data before moving or allocating disks. Legacy music-project storage backup remains pending; the separate PKCP backup remains untouched.
+
 ## Commissioning items remaining
 
 - Establish verified case airflow and fan electrical compatibility. The six factory fans and ARGB remain disconnected; short BIOS observations and successful OS installation are not proof of sustained cooling. The open case is a temporary inspection configuration, not a cooling qualification.
 - Resolve safe RTX 2070 power delivery: obtain the exact PSU-compatible cable or evaluate the spare 600 W PSU using its native PCIe leads. No dedicated GPU installation, driver verification, VRAM validation or inference test is claimed.
-- Establish wired networking through the managed switch; Wi-Fi installation is deferred. Recheck link, address assignment, connectivity, failed units and the network wait-online service.
+- Establish wired networking through the managed switch; no Wi-Fi card is required. See the [network commissioning scope](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
 - Verify SSH and establish appropriate authentication and security controls before normal remote use; review Secure Boot and apply OS updates once connected.
-- Verify cold boot, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
+- After the planned enclosure migration, verify repeated cold starts, AC-loss recovery behavior, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
 - Preserve and back up the removed legacy storage; defer second-NVMe allocation until its role is defined.
 
 ## Checkpoint disposition

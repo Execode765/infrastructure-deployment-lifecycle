@@ -5,10 +5,13 @@ This is a **planning index**, not a verified inventory audit. Asset IDs are prov
 | Provisional ID | Asset | Status | Evidence boundary |
 | --- | --- | --- | --- |
 | CMP-001 | ASUS ROG Strix laptop | Existing operational local compute | Hardware baseline documented in [Local LLM Infrastructure Lab](https://github.com/Execode765/local-llm-infrastructure-lab); no new verification here |
-| CMP-002 | Striker legacy desktop | Initial POST/Windows boot recovered; further testing deferred | [Original recovery report](../04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) |
+| CMP-002 | Stryker legacy desktop | Recovered, migrated; Ubuntu Server offline baseline passed; operational commissioning pending | [Recovery](../04-physical-deployment/striker-rebuild/striker-hardware-recovery.md), [Ubuntu deployment](../04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) |
 | CMP-003 | Rogue / spare desktop | Restoration and parts review pending | [Rogue record](../04-physical-deployment/rogue-restoration/README.md); reconcile model-to-nickname identities before formal assignment |
-| RCK-001 | DeskPi RackMate T2 12U | Ordered; delivery unverified | [Acquisition record](../03-hardware-acquisition/deskpi-rackmate-t2.md) |
-| CHS-001 | MUSETEX Y6 black ATX chassis (Stryker) | Purchase reported; receipt and installation unverified | [Acquisition record](../03-hardware-acquisition/musetex-y6-stryker.md) |
+| RCK-001 | DeskPi RackMate T2 12U | Receipt reported 2026-12-11; formal receiving and mounting acceptance pending | [Historical acquisition record](../03-hardware-acquisition/deskpi-rackmate-t2.md) |
+| CHS-001 | MUSETEX Y6 black ATX chassis (Stryker) | Installed; initial migration validated; fan and peripheral integration pending | [Migration record](../04-physical-deployment/striker-rebuild/musetex-y6-migration.md) |
+| NET-001 | MikroTik CRS310-8G+2S+IN managed switch | Ordered per owner report; receipt, inspection and commissioning to be verified | [Network commissioning scope](../05-network-infrastructure/stryker-network-commissioning.md) |
+| STR-001 | Dual-NVMe USB enclosure with two nominal 500 GB NVMe devices | In use; supplemental power and data required for observed successful cold startup; one device hosts Ubuntu, second separately detected | [Ubuntu deployment](../04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) |
+| STR-002 | Single-NVMe USB enclosure and 1 TB spare NVMe | Ordered; receipt and deployment pending | [Approved storage configuration](../04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md#approved-storage-configuration--pending-arrival-and-validation) |
 | STR-series | Spare HDDs, SSDs and NVMe media | Partial inventory; SMART health, data ownership and suitability not fully checked | [Historical salvage research](../01-planning/hardware-salvage-and-repurposing.md) |
 
-Future equipment remains an uncommitted concept; it is not an asset. When updating this register, record evidence, test dates, health, firmware/OS details, dependencies and service status without exposing serial numbers or personal data.
+Unapproved future equipment remains an uncommitted concept; it is not an asset. Ordered equipment is tracked provisionally and is not considered received or validated. When updating this register, record evidence, test dates, health, firmware/OS details, dependencies and service status without exposing serial numbers or personal data.
