@@ -1,0 +1,72 @@
+# How Do You Turn a Managed Switch Into a Working Network?
+
+*Infrastructure Deployment Lifecycle — Concepts Explained*
+
+**Companion checkpoint:** [Stryker network commissioning](stryker-network-commissioning.md) · 2026-12-20. Initial switch setup verified; full network commissioning is not finished.
+
+## 1. The big question
+
+A switch lets wired devices communicate. A managed switch also lets an administrator inspect each connection, change settings and help diagnose failures. How can we tell that the equipment is actually working, rather than just seeing a green light?
+
+Think of a network as a building. The switch is the hallway between rooms; the gateway is the route out of the building. The laptop is the administration workstation, and Stryker is the Linux server being brought online. The gateway still manages Internet routing and address assignment. We did not replace it with the switch.
+
+## 2. A connected cable does not guarantee full speed
+
+The laptop and switch were connected, but both reported only 10 Mbps and half duplex. The laptop adapter supports gigabit Ethernet.
+
+- **Link speed** is the negotiated rate of the physical connection, not a measured download speed.
+- **Full duplex** means both ends can send and receive at the same time.
+- **Auto-negotiation** lets the endpoints agree on a supported mode. The Windows registry value of zero meant automatic negotiation, not that duplex was switched off.
+
+We tried cables and eventually borrowed a known-good one from Stryker. Keeping the same laptop and switch port, the link reached 1 Gbps full duplex. That was strong evidence to suspect the cables or their connectors rather than change driver or switch settings. The replacement cable still needs its own test.
+
+**Lesson:** Change one variable at a time. A light can indicate a connection while concealing a large performance problem.
+
+## 3. Finding the switch versus reaching its management address
+
+WinBox discovered the switch even when the IP connection timed out. A MAC address identifies a network interface on the local link; an IP address identifies a network-layer location. In this case the switch's factory IP configuration was on a different subnet from the laptop.
+
+Using locally discovered MAC-based management got us into the switch. Then a DHCP client on the switch's bridge let the gateway supply an appropriate address, gateway and DNS settings.
+
+Think of DHCP as a receptionist assigning you a room number and telling you how to find the exit. DNS is the directory that translates names into addresses. A default route tells the switch where to send traffic destined beyond its own local networks.
+
+We verified that the laptop could reach the WinBox TCP port, then independently signed in via IP. A port test and a successful login prove different things.
+
+## 4. Protecting the administrative entrance
+
+During initial setup an unintended password change made the default account unusable. We still had an authenticated GUI session, so we created and tested a separate administrator rather than immediately resetting the switch. Only after that access worked did we disable the original account.
+
+We also turned off unused management services such as Telnet and FTP, and verified that WinBox continued to work while switch Telnet and SSH port tests failed. This reduced unnecessary ways to administer the device without shutting down the switching function.
+
+**Lesson:** Never remove your working access path until the replacement has been tested. Disabling unused services is a useful first step, not proof of total security. The Linux server's own SSH service is separate.
+
+## 5. Making timestamps useful
+
+The switch clock initially showed an incorrect date. We corrected the time zone and clock, then enabled NTP, which is a protocol for synchronizing time over a network. The switch reported successful synchronization with a small measured offset.
+
+Accurate time matters because logs from multiple devices need to be compared during troubleshooting. Earlier timestamps remain unreliable even after the clock is corrected.
+
+## 6. Using the terminal as a troubleshooting tool
+
+| Environment | Useful command | Question answered |
+| --- | --- | --- |
+| Windows PowerShell | `Get-NetAdapter` | Is the adapter connected and at what rate? |
+| Windows PowerShell | `Test-NetConnection` | Can I reach a particular TCP service? |
+| MikroTik terminal | `/interface ethernet monitor` | What did the physical link negotiate? |
+| MikroTik terminal | `/ip dhcp-client print detail` | Did the switch obtain management settings? |
+| MikroTik terminal | `/ip service print` | Which administration services are enabled? |
+| Ubuntu console | `ip -br address` | Which interfaces are up, and what addresses do they have? |
+
+The [command reference](stryker-network-command-reference.md) has runnable examples, context and safety labels. These commands let us inspect the same network from different perspectives without guessing from the GUI alone.
+
+## 7. Where we stopped — and how to start again
+
+If rebuilding later, start by locating the equipment, checking power and labels, confirming the correct cables and interfaces, then inspecting links with automatic negotiation. Preserve an authenticated recovery path before changing accounts or addresses. Establish management access, verify time and services, and test each change independently. Use the command reference selectively rather than blindly replaying commands. Once available, a verified private backup is the preferred recovery resource for the actual site configuration.
+
+Stryker's wired interface was up with IPv6 but no IPv4 shown. This is a partial result, not proof that the server can reach the Internet or accept remote login. Next steps are to inspect its network configuration and validate routing, DNS and SSH. The replacement cable still needs verification. Switch backup and firmware upgrades remain deferred; finish the backup and baseline before approving any upgrade.
+
+## 8. What this exercise taught us
+
+Physical connectivity, address configuration, working services, secure access and documented recovery are separate milestones. A problem at one layer does not automatically mean another layer has failed. The value of this exercise was learning to use evidence from both ends of a connection, protect management access and validate each change before moving forward.
+
+**Build → Test → Understand → Document → Verify.**

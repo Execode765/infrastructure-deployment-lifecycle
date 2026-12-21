@@ -2,7 +2,7 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Stryker checkpoint (2026-12-19):** Chassis migration, offline Ubuntu Server installation, LVM validation and automatic UEFI warm reboot passed. An intermittent cold-start failure was resolved in observed testing by connecting both supplemental power and data to the dual-NVMe USB enclosure; repeated cold-start and AC-loss recovery qualification remain pending. The planned single-enclosure OS migration remains deferred until hardware arrives. Next: [network infrastructure commissioning](05-network-infrastructure/stryker-network-commissioning.md). See the [migration record](04-physical-deployment/striker-rebuild/musetex-y6-migration.md) and [Ubuntu deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md).
+> **Stryker checkpoint (2026-12-20):** Powered-enclosure cold start succeeded again after complete AC disconnection and manual power-on. MikroTik switch commissioning, management access and initial service hardening were verified; Ubuntu wired link and IPv6 are present, but IPv4 and end-to-end service validation remain pending. Suspect patch cables, switch backup and upgrades are deferred. See the [commissioning record](05-network-infrastructure/stryker-network-commissioning.md), [command reference](05-network-infrastructure/stryker-network-command-reference.md), [plain-English guide](05-network-infrastructure/stryker-network-commissioning-explained.md) and [Ubuntu deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md).
 
 > **Historical status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
@@ -14,11 +14,11 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 | Workstream | Document | Verified status |
 | --- | --- | --- |
-| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Receipt reported 2026-12-11; formal inspection and physical compatibility verification pending |
+| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Received; switch shown shelf-mounted and powered in rack; formal inspection and mounting acceptance pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
 | Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); peripheral integration pending |
-| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and warm reboot verified; powered-enclosure cold startup successful in reported testing; repeat qualification, storage migration, networking, cooling and GPU integration pending |
-| Network infrastructure | [Stryker commissioning scope](05-network-infrastructure/stryker-network-commissioning.md) | Pending physical topology, MikroTik switch commissioning, wired Ubuntu connectivity and SSH/security validation |
+| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and warm reboot verified; powered-enclosure cold start repeated; wired IPv6 observed; IPv4, storage migration, full boot qualification, cooling and GPU integration pending |
+| Network infrastructure | [Stryker commissioning record](05-network-infrastructure/stryker-network-commissioning.md) · [Command reference](05-network-infrastructure/stryker-network-command-reference.md) · [Plain-English guide](05-network-infrastructure/stryker-network-commissioning-explained.md) | Partial: switch management, DHCP, NTP and initial hardening verified; cable replacement, backup, Ubuntu IPv4, SSH and upgrade review pending |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
@@ -75,7 +75,7 @@ Hardware acquisition should follow demonstrated requirements rather than anticip
 - `02-asset-inventory/` — Provisional, privacy-safe equipment register
 - `03-hardware-acquisition/` — Compatibility and procurement decision records
 - `04-physical-deployment/` — Rack and desktop restoration records
-- `05-network-infrastructure/` — [Stryker network commissioning scope](05-network-infrastructure/stryker-network-commissioning.md)
+- `05-network-infrastructure/` — [Stryker network commissioning](05-network-infrastructure/stryker-network-commissioning.md), [command reference](05-network-infrastructure/stryker-network-command-reference.md), [concepts explained](05-network-infrastructure/stryker-network-commissioning-explained.md)
 - `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
 - `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/`, `10-architecture-diagrams/` — Created when actual work warrants them
 

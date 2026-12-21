@@ -1,7 +1,7 @@
 # Stryker — Ubuntu Server bare-metal deployment
 
-**Session:** 2026-12-18–19 (local time)  
-**Status:** Initial OS deployment, LVM validation and automatic UEFI warm reboot passed. Powered-enclosure cold start succeeded in reported follow-up testing. Offline commissioning checkpoint; not ready for unattended or sustained compute workloads.
+**Session:** 2026-12-18–20 (local time)  
+**Status:** Initial OS deployment, LVM validation and automatic UEFI warm reboot passed. Powered-enclosure cold start succeeded again in follow-up testing. Initial wired IPv6 observed; IPv4 and service validation pending; not ready for unattended or sustained compute workloads.
 
 ## Purpose and scope
 
@@ -20,7 +20,7 @@ Repurpose the recovered desktop as an additional bare-metal Linux platform for f
 | Power | Existing approximately 735 W PSU; no PSU replacement validated |
 | Storage | Two nominal 500 GB NVMe drives in an external USB enclosure; separate USB installation media |
 
-UEFI boot selected; integrated graphics selected as primary; fast boot disabled. SATA AHCI and onboard LAN enabled. Secure Boot was disabled for initial deployment and remains a security configuration item to review. BIOS settings were retained through a reboot; retention after AC removal has not been tested.
+UEFI boot selected; integrated graphics selected as primary; fast boot disabled. SATA AHCI and onboard LAN enabled. Secure Boot was disabled for initial deployment and remains a security configuration item to review. BIOS settings were retained through a reboot; a later AC-removal cold start reached Ubuntu, but BIOS settings were not separately re-audited.
 
 Legacy music-project storage was excluded from the installation. Its backup remains pending. The second NVMe was not selected for installation.
 
@@ -53,7 +53,7 @@ The initial F11 manual selection occurred before the final installed-system boot
 | Automatic warm reboot | Ubuntu login reached without F11 intervention | Passed |
 | CPU and memory | lscpu and free -h; 4 cores / 8 threads, ~30 GiB usable, VT-x recognized | Observed |
 | Filesystems and LVM | lsblk, df -hT, sudo vgs; root, boot and EFI mounted; free VG capacity confirmed | Passed |
-| Network | Ethernet interface down; no active network connection | Deferred |
+| Network | Initially disconnected; wired interface now up with global and link-local IPv6, no IPv4 shown | Partial |
 | Service state | systemd-networkd-wait-online.service timed out; journal reviewed | Outstanding |
 | SSH | Installer selection only; remote authentication and access untested | Deferred |
 
@@ -92,18 +92,24 @@ The network wait-online timeout is consistent with the deliberately disconnected
 
 The single enclosure and the 1 TB NVMe are ordered; receipt, installation, mounting, reallocation and post-migration verification are not yet established. The 1.5 TB figure is nominal aggregate capacity, not a combined volume, RAID array or backup. Verify drive identity and preserve existing data before moving or allocating disks. Legacy music-project storage backup remains pending; the separate PKCP backup remains untouched.
 
+## Follow-up cold start and wired baseline (2026-12-20)
+
+- Owner disconnected system AC power completely, reconnected it, and manually pressed the power button. Ubuntu reached its normal login with enclosure supplemental power connected. This is a repeated successful cold-start observation, not verification of automatic restart after an outage or a complete reliability test.
+- Local console `ip -br address` showed the wired interface UP with IPv6 addresses and no IPv4 address. This does not prove IPv6 Internet access or identify why IPv4 is absent. DHCP/Netplan, routing, DNS, wait-online and SSH validation are outstanding.
+- No storage migration, Ubuntu package updates or unattended-load testing was performed at this checkpoint.
+
 ## Commissioning items remaining
 
 - Establish verified case airflow and fan electrical compatibility. The six factory fans and ARGB remain disconnected; short BIOS observations and successful OS installation are not proof of sustained cooling. The open case is a temporary inspection configuration, not a cooling qualification.
 - Resolve safe RTX 2070 power delivery: obtain the exact PSU-compatible cable or evaluate the spare 600 W PSU using its native PCIe leads. No dedicated GPU installation, driver verification, VRAM validation or inference test is claimed.
-- Establish wired networking through the managed switch; no Wi-Fi card is required. See the [network commissioning scope](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
+- Complete wired networking through the managed switch; no Wi-Fi card is required. See the [network commissioning record](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
 - Verify SSH and establish appropriate authentication and security controls before normal remote use; review Secure Boot and apply OS updates once connected.
 - After the planned enclosure migration, verify repeated cold starts, AC-loss recovery behavior, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
 - Preserve and back up the removed legacy storage; defer second-NVMe allocation until its role is defined.
 
 ## Checkpoint disposition
 
-Initial deployment is complete at the **offline, locally accessible OS baseline** only. No network commissioning, sustained load qualification, GPU compute, or Lab 04 experiment completion is claimed. The original Lab 04 roadmap remains unchanged.
+Initial deployment is complete at the **locally accessible OS baseline**; partial network commissioning is documented separately. No complete Ubuntu network or SSH validation, sustained load qualification, GPU compute, or Lab 04 experiment completion is claimed. The original Lab 04 roadmap remains unchanged.
 
 Evidence basis: owner-reported installation, reboot and console observations from the controlled migration session. Screenshots, device serial numbers, UUIDs, credentials and private network details are not republished here.
 
