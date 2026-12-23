@@ -2,7 +2,7 @@
 
 *Infrastructure Deployment Lifecycle — Concepts Explained*
 
-**Companion checkpoint:** [Stryker network commissioning](stryker-network-commissioning.md) · 2026-12-20. Initial switch setup verified; full network commissioning is not finished.
+**Companion checkpoint:** [Stryker network commissioning](stryker-network-commissioning.md) · 2026-12-22. Initial switch and secure Linux remote access verified; broader qualification remains outstanding.
 
 ## 1. The big question
 
@@ -63,9 +63,15 @@ The [command reference](stryker-network-command-reference.md) has runnable examp
 
 If rebuilding later, start by locating the equipment, checking power and labels, confirming the correct cables and interfaces, then inspecting links with automatic negotiation. Preserve an authenticated recovery path before changing accounts or addresses. Establish management access, verify time and services, and test each change independently. Use the command reference selectively rather than blindly replaying commands. Once available, a verified private backup is the preferred recovery resource for the actual site configuration.
 
-Stryker's wired interface was up with IPv6 but no IPv4 shown. This is a partial result, not proof that the server can reach the Internet or accept remote login. Next steps are to inspect its network configuration and validate routing, DNS and SSH. The replacement cable still needs verification. Switch backup and firmware upgrades remain deferred; finish the backup and baseline before approving any upgrade.
+On December 22, Stryker had a healthy cable connection but Linux wasn't requesting an IPv4 address. Enabling automatic IPv4 assignment resolved the issue, and the settings survived reboot. This was a software configuration problem, not evidence of a broken switch. The replacement cable still needs verification. Switch backup and firmware upgrades remain deferred; finish the backup and baseline before approving any upgrade.
 
-## 8. What this exercise taught us
+## 8. Secure remote access
+
+SSH is an encrypted way to administer a computer from another computer. We verified the server's identity and tested access before changing anything. A host firewall works like a door policy: approved local IPv4 traffic can reach SSH; other unsolicited inbound traffic is denied by default. A dedicated key pair allows the server to recognize the laptop while its private key stays protected by a passphrase. We tested the replacement login before removing password access, kept the recovery console, confirmed password-only access was refused and rebooted to check persistence. A short laptop alias selects the server and key automatically. It depends on the DHCP address until a stable address is reserved.
+
+Stryker is now remotely manageable on the local network. That is not proof that every possible access path is secure or that the system is ready for unattended AI workloads. Linux updates, stable addressing and independent firewall rejection tests remain outstanding.
+
+## 9. What this exercise taught us
 
 Physical connectivity, address configuration, working services, secure access and documented recovery are separate milestones. A problem at one layer does not automatically mean another layer has failed. The value of this exercise was learning to use evidence from both ends of a connection, protect management access and validate each change before moving forward.
 
