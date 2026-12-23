@@ -1,0 +1,66 @@
+# Execode Home Lab — Infrastructure topology v1.0
+
+**Baseline:** 2026-12-23 · MiniRackBuilder revision 12
+
+This is a public overview of acquired or ordered hardware and its potential uses, not a claim that all equipment is received, connected or commissioned. No hypothetical future hardware is included.
+
+## Physical topology
+
+```mermaid
+flowchart TD
+    I[Internet] --> R[Existing modem / router]
+    R --> S
+    subgraph Rack["DeskPi RackMate T2 — 12U"]
+        S["MikroTik CRS310 — managed switch"]
+        P["GeeekPi 12-port patch panel"]
+        D["ElecVoztile 8-outlet PDU"]
+        N1["Node 01 — HP EliteDesk 800 G5 Mini"]
+        N3["Node 03 — HP EliteDesk 800 G5 Mini"]
+        S -.-> N1
+        S -.-> N3
+    end
+    S -.-> N2["Node 02 — HP Z2 G5 SFF"]
+    S --> ST["Stryker — bare-metal Ubuntu"]
+    S -.-> L["ASUS ROG Strix — administration and local AI"]
+```
+
+Solid lines represent the established network architecture at a logical level, not exact port mapping. Dashed lines represent intended connectivity pending verification. Patch panel and PDU are passive cabling and power infrastructure, not network switches. Laptop connectivity may use the existing router rather than a direct switch port.
+
+[View the rack layout](https://minirackbuilder.com/b/u9hdyetsrv) · [Rack baseline and acceptance record](../04-physical-deployment/mini-server-rack/rack-layout-baseline.md)
+
+## Hardware and evidence
+
+| Hardware | Location | Current evidence / potential use |
+| --- | --- | --- |
+| DeskPi RackMate T2 | Rack | Received; 5U modeled occupied, 7U available |
+| MikroTik CRS310-8G+2S+IN | Rack | Initial management commissioning verified; 8 x 2.5GbE and 2 x 10G SFP+ |
+| GeeekPi patch panel | Rack | 12 ports; delivered, top placement approved |
+| ElecVoztile PDU | Rack | Eight outlets; bottom installation reported; electrical acceptance pending |
+| HP EliteDesk 800 G5 Mini, node 01 | Rack | Acquired; owner-reported placement, receipt/acceptance to reconcile; virtualization candidate |
+| HP EliteDesk 800 G5 Mini, node 03 | Rack | Acquired; owner-reported placement, receipt/acceptance to reconcile; virtualization candidate |
+| HP Z2 G5 SFF, node 02 | External | Ordered; receipt and commissioning pending verification; acceleration candidate |
+| Stryker / MUSETEX Y6 | External | Ubuntu and initial secure SSH verified; bare-metal Linux experiments |
+| ASUS ROG Strix G814JI | External | Existing Windows laptop, RTX 4070 Laptop GPU (8 GB VRAM), local Ollama and Ubuntu VM |
+
+## Experimental service architecture — not deployed as a cluster
+
+```mermaid
+flowchart BT
+    H["Acquired compute nodes"] --> V["Proxmox VE — candidate hypervisor"]
+    V --> G["Linux guest VM"]
+    G --> D["Docker / Compose"]
+    D --> A["n8n — workflow automation"]
+    V --> F["Isolated virtual firewall — OPNsense candidate"]
+    G --> M["Prometheus / Grafana — monitoring candidate"]
+    ST["Existing Stryker and laptop environments"] -.-> M
+```
+
+The service diagram illustrates possible relationships, not permanent workload placement. Lab 04 read-only monitoring baseline remains the immediate priority and does not depend on Proxmox. Docker may run inside a Linux VM; n8n may run as a container. The virtual firewall is initially isolated, not a replacement for the existing internet gateway.
+
+## Experiment-driven implementation
+
+Validate hardware, storage, networking, power and cooling before assigning workloads. Evaluate virtualization, cluster quorum, container deployment, automation, monitoring and segmentation through controlled experiments. A three-node inventory does not establish an operational cluster, shared storage, high availability or pooled GPU resources. No fixed CPU/RAM allocations, VM placement or new procurement is authorized.
+
+Maintain this topology as a versioned baseline. Update verified status only when evidence exists; record experiments in the [Local LLM Infrastructure Lab](https://github.com/Execode765/local-llm-infrastructure-lab). See the [asset register](../02-asset-inventory/README.md) for broader inventory.
+
+**Architecture guides experimentation. Experimentation validates architecture.**
