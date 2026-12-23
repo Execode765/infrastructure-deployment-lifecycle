@@ -6,6 +6,10 @@ This is a public overview of acquired or ordered hardware and its potential uses
 
 ## Physical topology
 
+![Execode Home Lab conceptual infrastructure topology v1.1](infrastructure-topology-v1.1.svg)
+
+*Acquired and ordered hardware; connectivity and service deployment remain subject to validation.*
+
 ```mermaid
 flowchart TD
     I[Internet] --> R[Existing modem / router]
