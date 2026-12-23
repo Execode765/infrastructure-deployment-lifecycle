@@ -2,7 +2,7 @@
 
 **Scope approved:** 2026-12-19  
 **Checkpoint:** 2026-12-22 (local session; logs use UTC)  
-**Status:** Initial Ubuntu network and secure remote-access commissioning passed, including reboot persistence. Broader physical/network qualification remains in progress.
+**Status:** Initial Ubuntu network and secure remote-access commissioning passed, including reboot persistence. Switch backup and upgrade maintenance completed on 2026-12-23; broader physical/network qualification remains in progress.
 
 ## Entry baseline
 
@@ -75,10 +75,33 @@ Initial endpoint networking and secure remote administration are operational and
 - DHCP reservation/stable management identity and controlled firewall rejection tests remain pending.
 
 - Replacement cable: verify negotiated link speed and duplex on both endpoints; retain suspect cables separately.
-- Switch backup: user reported capturing the original default configuration; its format and restore test have not been verified. Commissioned backup is deferred until dedicated storage arrives. Preserve an encrypted binary backup and a reviewed non-secret export off the switch; verify integrity and record recovery procedure privately.
-- RouterOS and RouterBOOT updates: deferred until backup and a stable baseline are established, then require explicit approval. No update performed. The displayed available release was not independently reviewed.
+- Switch backup: user reported capturing the original default configuration; its format and restore test have not been verified. At the 2026-12-22 checkpoint, commissioned backup was deferred; superseded by the 2026-12-23 maintenance record below. Preserve an encrypted binary backup and a reviewed non-secret export off the switch; verify integrity and record recovery procedure privately.
+- RouterOS and RouterBOOT updates: deferred until backup and a stable baseline are established, then require explicit approval. No update was performed at the 2026-12-22 checkpoint; superseded by the 2026-12-23 maintenance record below.
 - Finalize switch management addressing and access policy only after recovery is established; review stable endpoint management addressing and outstanding network verification independently.
 - No sustained/unattended operation, new hardware procurement, PKCP storage changes, or numbered Lab 04 work is authorized by this record. The original storage migration, cooling, GPU and legacy backup boundaries remain.
+
+## Switch maintenance checkpoint — 2026-12-23
+
+**Disposition:** RouterOS and RouterBOOT upgrades completed; switch-side inspection and end-to-end Stryker SSH reachability passed. Pre- and post-upgrade recovery files were saved off-device.
+
+| Item | Before | After |
+| --- | --- | --- |
+| RouterOS | 7.21.5 (long-term release) | 7.24.8 (long-term release) |
+| Configured update channel | Stable | Long-term |
+| RouterBOOT | 7.21.5 | 7.24.8 |
+| Free memory | 195.5 MiB | 198.4 MiB after OS reboot |
+| Free storage | 18.6 MiB | 18.6 MiB after OS reboot |
+
+- Captured baseline and verified the single installed RouterOS package. Created binary configuration backup and text configuration export before any upgrade; both copied to private off-device NVMe storage.
+- Checked the stable channel (7.25.3 offered), deliberately selected long-term (7.24.8 offered), and reviewed the [vendor release announcement](https://forum.mikrotik.com/t/7-24-8-long-term-is-released/274979), including security and spanning tree fixes.
+- Installed RouterOS, reconnected after its automatic reboot, confirmed the new OS version, then separately updated RouterBOOT and rebooted. Running and offered bootloader versions both reported 7.24.8.
+- Post-upgrade inspection showed three active Ethernet links, all ten ports retained in the bridge, hardware offloading enabled, and both static and DHCP-assigned management addresses present. The displayed log showed an NTP clock correction, not a firmware failure.
+- Owner confirmed successful SSH access to Stryker; screenshot showed an authenticated Linux shell. External Internet connectivity was not separately demonstrated after the upgrade.
+- Created new binary and RSC recovery files and verified both nonempty files on private storage via owner screenshot. Neither generation has been restore-tested; full configuration comparison and independent integrity hashes were not performed.
+
+**Remaining work:** replacement cable link validation, stable addressing, independent security tests, Ubuntu service-health and update review, external connectivity recheck, and other already scheduled work. No new topology, acquisition, or numbered lab experiment is implied. Preserve both backup generations privately; never publish raw files, credentials, serials, MACs or live addresses.
+
+See the [maintenance commands](stryker-network-command-reference.md#l-switch-maintenance--2026-12-23) and [plain-English explanation](stryker-network-commissioning-explained.md#10-switch-maintenance--december-23-2026).
 
 ## Companion learning resources
 
