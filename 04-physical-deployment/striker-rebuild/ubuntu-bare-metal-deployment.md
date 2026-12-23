@@ -1,7 +1,7 @@
 # Stryker — Ubuntu Server bare-metal deployment
 
-**Session:** 2026-12-18–20 (local time)  
-**Status:** Initial OS deployment, LVM validation and automatic UEFI warm reboot passed. Powered-enclosure cold start succeeded again in follow-up testing. Initial wired IPv6 observed; IPv4 and service validation pending; not ready for unattended or sustained compute workloads.
+**Session:** 2026-12-18–22 (local time)  
+**Status:** Initial OS deployment, LVM validation and automatic UEFI warm reboot passed. Powered-enclosure cold start succeeded again in follow-up testing. Initial wired IPv4/IPv6 and secure remote access verified with reboot persistence; not ready for unattended or sustained compute workloads.
 
 ## Purpose and scope
 
@@ -26,7 +26,7 @@ Legacy music-project storage was excluded from the installation. Its backup rema
 
 ## Installation and storage validation
 
-Ubuntu Server 26.04.1 LTS (amd64) was installed offline using separate GPT/UEFI USB installation media. The installer detected both NVMe devices through the enclosure. Guided LVM installation targeted one drive only, without disk encryption. OpenSSH was selected during installation; temporary password authentication was allowed, but service reachability and hardening are not yet verified.
+Ubuntu Server 26.04.1 LTS (amd64) was installed offline using separate GPT/UEFI USB installation media. The installer detected both NVMe devices through the enclosure. Guided LVM installation targeted one drive only, without disk encryption. OpenSSH was selected during installation; temporary password authentication was allowed at installation; secure remote access was verified at the later commissioning checkpoint.
 
 | Observed storage item | Result |
 | --- | --- |
@@ -53,9 +53,9 @@ The initial F11 manual selection occurred before the final installed-system boot
 | Automatic warm reboot | Ubuntu login reached without F11 intervention | Passed |
 | CPU and memory | lscpu and free -h; 4 cores / 8 threads, ~30 GiB usable, VT-x recognized | Observed |
 | Filesystems and LVM | lsblk, df -hT, sudo vgs; root, boot and EFI mounted; free VG capacity confirmed | Passed |
-| Network | Initially disconnected; wired interface now up with global and link-local IPv6, no IPv4 shown | Partial |
+| Network | Initially disconnected, later IPv6-only; persistent IPv4 DHCP, routing and connectivity verified 2026-12-22 | Initial network passed |
 | Service state | systemd-networkd-wait-online.service timed out; journal reviewed | Outstanding |
-| SSH | Installer selection only; remote authentication and access untested | Deferred |
+| SSH | Dedicated key-only SSH, scoped UFW policy and reboot persistence verified 2026-12-22 | Initial remote access passed |
 
 Read-only inspection commands used during deployment validation:
 
@@ -98,18 +98,22 @@ The single enclosure and the 1 TB NVMe are ordered; receipt, installation, mount
 - Local console `ip -br address` showed the wired interface UP with IPv6 addresses and no IPv4 address. This does not prove IPv6 Internet access or identify why IPv4 is absent. DHCP/Netplan, routing, DNS, wait-online and SSH validation are outstanding.
 - No storage migration, Ubuntu package updates or unattended-load testing was performed at this checkpoint.
 
+## Network checkpoint (2026-12-22)
+
+Persistent DHCPv4 restored IPv4 routing and connectivity after a verified Netplan backup. Dedicated ED25519 public-key-only SSH, local-subnet UFW policy and reboot persistence were validated; a laptop alias was tested. See the [network engineering record](../../05-network-infrastructure/stryker-network-commissioning.md) for evidence and procedures. No updates performed.
+
 ## Commissioning items remaining
 
 - Establish verified case airflow and fan electrical compatibility. The six factory fans and ARGB remain disconnected; short BIOS observations and successful OS installation are not proof of sustained cooling. The open case is a temporary inspection configuration, not a cooling qualification.
 - Resolve safe RTX 2070 power delivery: obtain the exact PSU-compatible cable or evaluate the spare 600 W PSU using its native PCIe leads. No dedicated GPU installation, driver verification, VRAM validation or inference test is claimed.
-- Complete wired networking through the managed switch; no Wi-Fi card is required. See the [network commissioning record](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
-- Verify SSH and establish appropriate authentication and security controls before normal remote use; review Secure Boot and apply OS updates once connected.
+- Initial wired networking through the managed switch is operational; no Wi-Fi card is required. See the [network commissioning record](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
+- SSH hardening verified; review Secure Boot and 60 reported pending Ubuntu updates in separately approved maintenance. Stable DHCP identity and off-subnet firewall rejection tests remain pending.
 - After the planned enclosure migration, verify repeated cold starts, AC-loss recovery behavior, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
 - Preserve and back up the removed legacy storage; defer second-NVMe allocation until its role is defined.
 
 ## Checkpoint disposition
 
-Initial deployment is complete at the **locally accessible OS baseline**; partial network commissioning is documented separately. No complete Ubuntu network or SSH validation, sustained load qualification, GPU compute, or Lab 04 experiment completion is claimed. The original Lab 04 roadmap remains unchanged.
+Initial deployment and **initial network/secure remote access** are complete at the validated baseline. No comprehensive firewall verification, sustained load qualification, GPU compute or Lab 04 experiment completion is claimed. The original Lab 04 roadmap remains unchanged.
 
 Evidence basis: owner-reported installation, reboot and console observations from the controlled migration session. Screenshots, device serial numbers, UUIDs, credentials and private network details are not republished here.
 
