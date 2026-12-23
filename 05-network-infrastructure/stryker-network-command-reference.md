@@ -298,8 +298,73 @@ ssh stryker
 
 Successful login prompted for private key passphrase. Alias still depends on DHCP address; no keys, fingerprints or live configuration belong in public documentation.
 
-## K. Switch recovery checkpoint — pending, not a completed backup
+## K. Switch recovery checkpoint — historical 2026-12-22 plan
 
-Retain current authenticated access. If a link drops during a cable swap, reconnect using the verified management path. An encrypted binary switch backup and separately reviewed non-secret text export are planned, with a verified off-switch copy and integrity record. Backup/restore commands and upgrade procedures are intentionally deferred to the dedicated backup step, not part of this executed command list. No raw exports or backups belong in this public repository.
+Retain current authenticated access. If a link drops during a cable swap, reconnect using the verified management path. An encrypted binary switch backup and separately reviewed non-secret text export are planned, with a verified off-switch copy and integrity record. At this historical checkpoint, backup and upgrade commands were deferred; see section L for the completed maintenance. No raw exports or backups belong in this public repository.
+
+## L. Switch maintenance — 2026-12-23
+
+**[READ]** Record baseline in WinBox terminal:
+
+```routeros
+/system resource print
+/system routerboard print
+/system package print
+```
+
+**[CHANGE]** Create two distinctly named recovery files. This template applies before upgrade; repeat after successful validation with a new name containing the installed version and date. Enter the backup password privately (the GUI backup dialog is another option); never paste a real secret into documentation or shared history.
+
+```routeros
+/system backup save name=CRS310-preupgrade-7.21.5-20261223 password="<PRIVATE_BACKUP_PASSWORD>" encryption=aes-sha256
+/export file=CRS310-preupgrade-7.21.5-20261223
+/file print
+```
+
+Download both files using WinBox Files, verify nonzero sizes and retain them on private off-device storage. The RSC hides sensitive parameters by default but still contains private topology details. This is not a restore test.
+
+**[READ/CHANGE]** Check available version; change update policy only after approving the desired channel, then check again.
+
+```routeros
+/system package update check-for-updates
+/system package update print
+/system package update set channel=long-term
+/system package update check-for-updates
+```
+
+Observed target: 7.24.8, long-term. Review release notes, storage, stable power, maintenance window and local recovery access before proceeding.
+
+**[CHANGE]** Install only after verifying the actual offered version and backup copies. Expect disconnect and automatic reboot; never interrupt power.
+
+```routeros
+/system package update install
+```
+
+**[TEST]** Reconnect; repeat the baseline read commands. Once RouterOS is verified, compare current and offered RouterBOOT versions. If different, and authorized, perform the separate firmware operation:
+
+```routeros
+/system routerboard upgrade
+```
+
+Confirm when prompted, wait for successful write, then:
+
+```routeros
+/system reboot
+```
+
+**[TEST]** Reconnect and confirm current and offered firmware match. Inspect switching and log state:
+
+```routeros
+/system routerboard print
+/interface ethernet print
+/interface bridge port print
+/ip address print
+/log print where topics~"error|critical|warning"
+```
+
+```powershell
+ssh stryker
+```
+
+Authenticate using the existing alias. Repeat backup and export with basename `CRS310-postupgrade-7.24.8-20261223` and save both files privately. Successful remote shell and nonempty copies were demonstrated. External reachability recheck, restore testing, and formal config diff remain pending; do not replay a recovery import merely to test production connectivity.
 
 **Build → Test → Understand → Document → Verify.**
