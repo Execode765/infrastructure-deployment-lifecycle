@@ -14,7 +14,7 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 | Workstream | Document | Verified status |
 | --- | --- | --- |
-| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | Received; switch shown shelf-mounted and powered in rack; formal inspection and mounting acceptance pending |
+| 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | [Owner-approved layout baseline, revision 12](04-physical-deployment/mini-server-rack/rack-layout-baseline.md); physical acceptance and node commissioning pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
 | Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); peripheral integration pending |
 | Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and warm reboot verified; powered-enclosure cold start repeated; initial wired IPv4/IPv6 and secure SSH operational; storage migration, full boot qualification, service-health review, cooling and GPU integration pending |
