@@ -1,4 +1,4 @@
-# Execode Home Lab — Infrastructure topology v1.0
+# Execode Home Lab — Infrastructure topology v1.1
 
 **Baseline:** 2026-12-23 · MiniRackBuilder revision 12
 
@@ -20,6 +20,7 @@ flowchart TD
         S -.-> N3
     end
     S -.-> N2["Node 02 — HP Z2 G5 SFF"]
+    S -.-> E["Arduino VENTUNO Q — edge compute; in transit"]
     S --> ST["Stryker — bare-metal Ubuntu"]
     S -.-> L["ASUS ROG Strix — administration and local AI"]
 ```
@@ -41,6 +42,7 @@ Solid lines represent the established network architecture at a logical level, n
 | HP Z2 G5 SFF, node 02 | External | Ordered; receipt and commissioning pending verification; acceleration candidate |
 | Stryker / MUSETEX Y6 | External | Ubuntu and initial secure SSH verified; bare-metal Linux experiments |
 | ASUS ROG Strix G814JI | External | Existing Windows laptop, RTX 4070 Laptop GPU (8 GB VRAM), local Ollama and Ubuntu VM |
+| Arduino VENTUNO Q (ABX00181) | Placement TBD | Ordered, in transit per owner; edge AI, embedded Linux and microcontroller experiments; acceptance pending |
 
 ## Experimental service architecture — not deployed as a cluster
 
@@ -52,8 +54,12 @@ flowchart BT
     D --> A["n8n — workflow automation"]
     V --> F["Isolated virtual firewall — OPNsense candidate"]
     G --> M["Prometheus / Grafana — monitoring candidate"]
+    E["Arduino VENTUNO Q — independent edge platform"] -.-> A
+    E -.-> M
     ST["Existing Stryker and laptop environments"] -.-> M
 ```
+
+Arduino integration is exploratory: telemetry, edge inference, sensor/control workflows and API or MQTT integration are candidates, not deployed services. It is not counted as a Proxmox quorum node; networking, power and physical placement remain undecided.
 
 The service diagram illustrates possible relationships, not permanent workload placement. Lab 04 read-only monitoring baseline remains the immediate priority and does not depend on Proxmox. Docker may run inside a Linux VM; n8n may run as a container. The virtual firewall is initially isolated, not a replacement for the existing internet gateway.
 
