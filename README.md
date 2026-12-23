@@ -6,6 +6,11 @@ Public engineering portfolio for physical homelab infrastructure: requirements, 
 
 > **Historical status (2026-12-06):** Repository established for documentation and separation of responsibilities. The DeskPi RackMate T2 enclosure has been ordered according to the owner; receipt, assembly, dimensions, and operational validation are **not** yet complete. No additional hardware purchasing or new technical work is implied.
 
+## Explore the homelab
+
+- [Infrastructure topology v1.0](10-architecture-diagrams/conceptual-infrastructure-topology-v1.md) — current hardware, physical topology and experiment-driven service architecture.
+- [Interactive rack layout](https://minirackbuilder.com/b/u9hdyetsrv) — MiniRackBuilder workspace.
+
 ## Purpose and repository boundaries
 
 This repository is the source of truth for **physical hardware and its lifecycle**. The companion [Local LLM Infrastructure Lab](https://github.com/Execode765/local-llm-infrastructure-lab) is the source of truth for **experiments, commands, benchmarks, findings and lab verification**. When an experiment runs on one of these assets, link to its asset documentation here instead of copying the hardware history into the lab report.
@@ -77,7 +82,8 @@ Hardware acquisition should follow demonstrated requirements rather than anticip
 - `04-physical-deployment/` — Rack and desktop restoration records
 - `05-network-infrastructure/` — [Stryker network commissioning](05-network-infrastructure/stryker-network-commissioning.md), [command reference](05-network-infrastructure/stryker-network-command-reference.md), [concepts explained](05-network-infrastructure/stryker-network-commissioning-explained.md)
 - `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
-- `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/`, `10-architecture-diagrams/` — Created when actual work warrants them
+- `08-maintenance-and-troubleshooting/`, `09-lifecycle-management/` — Created when actual work warrants them
+- `10-architecture-diagrams/` — Versioned infrastructure topology and conceptual service architecture
 
 ## Technical references
 
