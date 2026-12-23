@@ -8,7 +8,7 @@ Public engineering portfolio for physical homelab infrastructure: requirements, 
 
 ## Explore the homelab
 
-![Execode Home Lab conceptual infrastructure topology v1.1](10-architecture-diagrams/infrastructure-topology-v1.1.svg)
+![Execode Home Lab conceptual infrastructure topology v1.1](10-architecture-diagrams/infrastructure-topology-v1.1-full.svg)
 
 *Acquired and ordered hardware; connectivity and service deployment remain subject to validation.*
 
