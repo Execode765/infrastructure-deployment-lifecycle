@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1120" font-family="Arial, sans-serif">
+<rect width="1000" height="1120" rx="24" fill="#fafafa"/>
+<g fill="#111827" text-anchor="middle">
+<text x="500" y="55" font-size="34" font-weight="bold">Execode Home Lab — Infrastructure Topology</text>
+<g stroke="#8590a3" stroke-width="2.5" fill="#eef0f3"><rect x="335" y="100" width="330" height="80" rx="12"/></g>
+<text x="500" y="149" font-size="27">Internet / Router</text>
+<path d="M500 180 V225" stroke="#8590a3" stroke-width="3"/>
+<rect x="255" y="225" width="490" height="105" rx="13" fill="#e0ebf6" stroke="#3479b5" stroke-width="3"/>
+<text x="500" y="267" font-size="30" font-weight="bold">MikroTik CRS310</text><text x="500" y="301" font-size="24">Network backbone</text>
+<path d="M500 330 V375 M220 375 H780 M220 375 V425 M500 375 V425 M780 375 V425" fill="none" stroke="#8590a3" stroke-width="3" stroke-dasharray="10 7"/>
+<rect x="90" y="425" width="260" height="130" rx="13" fill="#e0ebf6" stroke="#3479b5" stroke-width="3"/><text x="220" y="476" font-size="28" font-weight="bold">Node 01</text><text x="220" y="518" font-size="25">EliteDesk G5</text><rect x="370" y="425" width="260" height="130" rx="13" fill="#e0ebf6" stroke="#3479b5" stroke-width="3"/><text x="500" y="476" font-size="28" font-weight="bold">Node 02</text><text x="500" y="518" font-size="25">HP Z2 G5</text><rect x="650" y="425" width="260" height="130" rx="13" fill="#e0ebf6" stroke="#3479b5" stroke-width="3"/><text x="780" y="476" font-size="28" font-weight="bold">Node 03</text><text x="780" y="518" font-size="25">EliteDesk G5</text>
+<rect x="90" y="585" width="820" height="72" rx="10" fill="#edf2f8" stroke="#3479b5" stroke-width="2.5" stroke-dasharray="10 7"/><text x="500" y="630" font-size="25">Proxmox · Docker · Automation candidates</text>
+<rect x="90" y="700" width="260" height="190" rx="13" fill="#eef0f3" stroke="#8590a3" stroke-width="3"/><text x="220" y="751" font-size="28" font-weight="bold">Stryker</text><text x="220" y="797" font-size="24">Bare-metal Linux</text><text x="220" y="840" font-size="24">GPU experiments</text><rect x="370" y="700" width="260" height="190" rx="13" fill="#eef0f3" stroke="#8590a3" stroke-width="3"/><text x="500" y="751" font-size="28" font-weight="bold">ASUS ROG</text><text x="500" y="797" font-size="24">Administration</text><text x="500" y="840" font-size="24">Local AI</text><rect x="650" y="700" width="260" height="190" rx="13" fill="#e1efed" stroke="#168b76" stroke-width="3"/><text x="780" y="751" font-size="28" font-weight="bold">Arduino</text><text x="780" y="797" font-size="24">VENTUNO Q</text><text x="780" y="840" font-size="24">Edge AI / MPU</text>
+<text x="500" y="950" font-size="25">Conceptual architecture v1.1</text>
+<text x="500" y="1008" font-size="23" fill="#525866">Acquired and ordered hardware. Connectivity and software</text><text x="500" y="1040" font-size="23" fill="#525866">deployment remain subject to validation.</text>
+<text x="500" y="1085" font-size="18" fill="#525866">External systems connect independently; exact links and placement remain unverified.</text>
+</g></svg>
