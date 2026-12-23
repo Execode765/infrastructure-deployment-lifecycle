@@ -63,7 +63,7 @@ The [command reference](stryker-network-command-reference.md) has runnable examp
 
 If rebuilding later, start by locating the equipment, checking power and labels, confirming the correct cables and interfaces, then inspecting links with automatic negotiation. Preserve an authenticated recovery path before changing accounts or addresses. Establish management access, verify time and services, and test each change independently. Use the command reference selectively rather than blindly replaying commands. Once available, a verified private backup is the preferred recovery resource for the actual site configuration.
 
-On December 22, Stryker had a healthy cable connection but Linux wasn't requesting an IPv4 address. Enabling automatic IPv4 assignment resolved the issue, and the settings survived reboot. This was a software configuration problem, not evidence of a broken switch. The replacement cable still needs verification. Switch backup and firmware upgrades remain deferred; finish the backup and baseline before approving any upgrade.
+On December 22, Stryker had a healthy cable connection but Linux wasn't requesting an IPv4 address. Enabling automatic IPv4 assignment resolved the issue, and the settings survived reboot. This was a software configuration problem, not evidence of a broken switch. The replacement cable still needs verification. Switch backup and firmware upgrades were deferred at that checkpoint and completed on December 23; see section 10.
 
 ## 8. Secure remote access
 
@@ -74,5 +74,17 @@ Stryker is now remotely manageable on the local network. That is not proof that 
 ## 9. What this exercise taught us
 
 Physical connectivity, address configuration, working services, secure access and documented recovery are separate milestones. A problem at one layer does not automatically mean another layer has failed. The value of this exercise was learning to use evidence from both ends of a connection, protect management access and validate each change before moving forward.
+
+## 10. Switch maintenance — December 23, 2026
+
+Updating a managed switch is like servicing the building's central hallway: a mistake can temporarily disconnect every room. We first recorded the working state and saved two recovery files away from the switch. A binary backup is a device-oriented configuration snapshot; an RSC export is a readable recipe for rebuilding settings. Neither is a copy of the installed operating system, and neither has been restore-tested here.
+
+The installed software was already a long-term release, but future updates were set to the stable channel. We chose the long-term channel deliberately to favor a conservative maintenance policy, reviewed the release, and moved from 7.21.5 to 7.24.8. RouterOS is the operating system; RouterBOOT is the bootloader that starts it. We updated them separately, verified each reboot and confirmed their versions matched.
+
+Afterward, the connected ports were active, all ports still belonged to the bridge, and a new SSH session reached Stryker. That is evidence that the local network and remote administration still worked, not proof of every service or Internet path. A second set of private recovery files captured the new configuration without overwriting the earlier set.
+
+**Lesson:** A successful upgrade is more than a newer version number. Preserve a recovery option, choose a release intentionally, validate the real service after the change, and document what was and was not tested. The original roadmap and other pending infrastructure work remain unchanged.
+
+See the [engineering checkpoint](stryker-network-commissioning.md#switch-maintenance-checkpoint--2026-12-23) and [commands](stryker-network-command-reference.md#l-switch-maintenance--2026-12-23).
 
 **Build → Test → Understand → Document → Verify.**
