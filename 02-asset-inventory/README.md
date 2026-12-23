@@ -5,7 +5,7 @@ This is a **planning index**, not a verified inventory audit. Asset IDs are prov
 | Provisional ID | Asset | Status | Evidence boundary |
 | --- | --- | --- | --- |
 | CMP-001 | ASUS ROG Strix laptop | Existing operational local compute | Hardware baseline documented in [Local LLM Infrastructure Lab](https://github.com/Execode765/local-llm-infrastructure-lab); no new verification here |
-| CMP-002 | Stryker legacy desktop | Recovered, migrated; Ubuntu Server offline baseline passed; wired IPv6 observed; IPv4 and operational commissioning pending | [Recovery](../04-physical-deployment/striker-rebuild/striker-hardware-recovery.md), [Ubuntu deployment](../04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) |
+| CMP-002 | Stryker legacy desktop | Recovered, migrated; Ubuntu initial network and secure SSH commissioning passed with reboot persistence; broader qualification pending | [Recovery](../04-physical-deployment/striker-rebuild/striker-hardware-recovery.md), [Ubuntu deployment](../04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) |
 | CMP-003 | Rogue / spare desktop | Restoration and parts review pending | [Rogue record](../04-physical-deployment/rogue-restoration/README.md); reconcile model-to-nickname identities before formal assignment |
 | RCK-001 | DeskPi RackMate T2 12U | Receipt reported 2026-12-11; switch powered on shelf; formal receiving and mounting acceptance pending | [Historical acquisition record](../03-hardware-acquisition/deskpi-rackmate-t2.md) |
 | CHS-001 | MUSETEX Y6 black ATX chassis (Stryker) | Installed; initial migration validated; fan and peripheral integration pending | [Migration record](../04-physical-deployment/striker-rebuild/musetex-y6-migration.md) |
