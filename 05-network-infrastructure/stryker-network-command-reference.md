@@ -1,6 +1,6 @@
 # Stryker — Network commissioning command reference
 
-**Checkpoint:** 2026-12-20 · Companion to the [engineering record](stryker-network-commissioning.md).
+**Checkpoint:** 2026-12-22 · Companion to the [engineering record](stryker-network-commissioning.md).
 
 A study and recovery reference, **not a script to execute all at once**. Run one command at a time in the correct environment. Read the result before deciding what to change. Commands are selected from the session; pending checks are explicitly identified.
 
@@ -133,30 +133,172 @@ Check existing NTP servers first. With a working route and DNS, add only missing
 
 **[TEST]** Look for the X flag; repeat PowerShell tests in A. Do not disable dynamic DHCP/NTP/discovery entries as if they were unused login services. This is not a complete firewall or management-access policy.
 
-## F. Ubuntu local console — wired endpoint
+## F. Ubuntu local console — IPv4 diagnosis and correction
 
-**[READ]** Executed:
-
-```bash
-ip -br address
-```
-
-Brief interface state and addresses; `-br` means brief. The wired interface was UP with IPv6 but no IPv4. UP alone does not establish routing or Internet connectivity.
-
-**[READ/PENDING]** Next diagnostic checks (not executed yet):
+**[READ]** Replace placeholders locally, not literally.
 
 ```bash
+ip -br addr
+ip route
 sudo netplan get
-networkctl status
-ip -4 route
-ip -6 route
-resolvectl status
-systemctl --failed
+sudo ls -lah /etc/netplan/
+networkctl status <INTERFACE>
 ```
 
-These inspect network configuration, link management, IPv4 and IPv6 routes, DNS and service health. Inspect locally; no Netplan edits, SSH activation, masking or OS updates until diagnostics and approved next steps. Do not assume missing IPv4 is a cable or DHCP failure without evidence.
+Netplan lacked DHCPv4; link was healthy. After verifying the actual filename and recovery console:
 
-## G. Recovery checkpoint — pending, not a completed backup
+**[CHANGE]**
+```bash
+sudo cp -a /etc/netplan/00-installer-config.yaml /etc/netplan/00-installer-config.yaml.bak
+sudo ls -lah /etc/netplan/
+sudo netplan set ethernets.<INTERFACE>.dhcp4=true
+sudo netplan get
+sudo netplan generate
+sudo netplan try --timeout 300
+```
+
+The backup was 173 bytes with mode 600; .bak is not active YAML. During the timed trial use a second local console to inspect addresses and routes before accepting. On failure verify rollback runtime and disk state; restore the backup as needed before reboot.
+
+**[TEST]**
+```bash
+ping -c 4 <GATEWAY_IPV4>
+ping -4 -c 4 google.com
+sudo reboot
+# After login:
+ip -br addr
+ip route
+```
+
+The actual external test used a mistyped but resolving hostname; zero packet loss in both tests. IPv4 and routing restored at reboot. **[PENDING]** Separately review IPv6 routes, DNS settings, failed units and wait-online; no IPv6 Internet qualification claimed.
+
+## G. SSH and host firewall
+
+**[READ]** On Ubuntu:
+
+```bash
+systemctl status ssh.socket ssh.service --no-pager
+sudo ufw status
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+sudo ufw show added
+grep '^IPV6=' /etc/default/ufw
+```
+
+OpenSSH socket was already listening. From Windows PowerShell, set verified values locally and compare the host fingerprint before accepting.
+
+```powershell
+$ServerIP = Read-Host "Verified server IPv4"
+$RemoteUser = Read-Host "Verified Linux user"
+ssh -4 "$RemoteUser@$ServerIP"
+```
+
+**[READ/TEST]** On server: `hostname`, `whoami`, `echo "$SSH_CONNECTION"`.
+
+**[CHANGE]** Preserve physical console and authenticated session. Replace subnet placeholder locally.
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow from <LOCAL_IPV4_CIDR> to any port 22 proto tcp
+sudo ufw show added
+sudo ufw status
+```
+
+Verify staged policy before `sudo ufw enable`. Run `sudo ufw status verbose` and prove a fresh independent SSH connection works. If locked out, use the physical console and `sudo ufw disable` as contingency. Off-subnet rejection testing remains pending.
+
+## H. Dedicated SSH key
+
+**[READ/CHANGE]** Local Windows PowerShell; inspect filenames first and never overwrite existing keys. Choose a passphrase:
+
+```powershell
+Get-ChildItem "$env:USERPROFILE\.ssh" -Force | Select-Object Name
+ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\stryker_ed25519" -C "stryker-admin"
+Get-ChildItem "$env:USERPROFILE\.ssh" -Force | Select-Object Name
+```
+
+Using verified variables from G (set again in a new tab), transfer only the public key once:
+
+```powershell
+Get-Content "$env:USERPROFILE\.ssh\stryker_ed25519.pub" | ssh -4 "$RemoteUser@$ServerIP" "umask 077; mkdir -p ~/.ssh && chmod 700 ~/.ssh && tr -d '\r' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+**[READ/TEST]** Linux:
+
+```bash
+ls -ld ~/.ssh
+ls -l ~/.ssh/authorized_keys
+ssh-keygen -lf ~/.ssh/authorized_keys
+sudo journalctl -u ssh.service --since "10 minutes ago" --no-pager | grep 'Accepted publickey'
+```
+
+Test key-only connection from Windows before disabling passwords:
+
+```powershell
+ssh -4 -i "$env:USERPROFILE\.ssh\stryker_ed25519" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey "$RemoteUser@$ServerIP"
+```
+
+## I. SSH hardening
+
+**[READ]** Inspect existing drop-ins and effective settings.
+
+```bash
+sudo ls -lah /etc/ssh/sshd_config.d/
+sudo sshd -T | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin|authenticationmethods) '
+```
+
+**[CHANGE]** Only after key-only login succeeds and recovery access is available. Ensure the new drop-in does not already exist.
+
+```bash
+sudo tee /etc/ssh/sshd_config.d/10-stryker-hardening.conf > /dev/null <<'EOF'
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+AuthenticationMethods publickey
+EOF
+sudo sshd -t
+sudo sshd -T | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin|authenticationmethods) '
+```
+
+Verify all five settings before `sudo systemctl reload ssh.service`. Keep original sessions open; repeat positive key-only test in a fresh tab. Negative test from Windows:
+
+```powershell
+ssh -4 -o PubkeyAuthentication=no -o PreferredAuthentications=password "$RemoteUser@$ServerIP"
+```
+
+Expected: permission denied (publickey). Do not repeatedly attempt invalid logins. If rollback is needed, from console rename the added drop-in to a non-.conf suffix, validate and reload the active service.
+
+**[TEST]** Reboot, reconnect with the designated key, verify:
+
+```bash
+uptime
+ip -br addr
+ip route
+sudo ufw status verbose
+sudo sshd -T | grep -E '^(pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|permitrootlogin|authenticationmethods) '
+```
+
+## J. Client alias — Windows
+
+**[CHANGE/TEST]** Create the local client file `$env:USERPROFILE\.ssh\config` only if absent; if present, inspect and preserve unrelated host entries. Template:
+
+```sshconfig
+Host stryker
+    HostName <SERVER_IPV4>
+    User <REMOTE_USER>
+    Port 22
+    AddressFamily inet
+    IdentityFile ~/.ssh/stryker_ed25519
+    IdentitiesOnly yes
+```
+
+```powershell
+ssh -G stryker | Select-String '^(hostname|user|port|identityfile|identitiesonly|addressfamily) '
+ssh stryker
+```
+
+Successful login prompted for private key passphrase. Alias still depends on DHCP address; no keys, fingerprints or live configuration belong in public documentation.
+
+## K. Switch recovery checkpoint — pending, not a completed backup
 
 Retain current authenticated access. If a link drops during a cable swap, reconnect using the verified management path. An encrypted binary switch backup and separately reviewed non-secret text export are planned, with a verified off-switch copy and integrity record. Backup/restore commands and upgrade procedures are intentionally deferred to the dedicated backup step, not part of this executed command list. No raw exports or backups belong in this public repository.
 
