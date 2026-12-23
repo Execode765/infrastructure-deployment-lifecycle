@@ -8,7 +8,7 @@ Public engineering portfolio for physical homelab infrastructure: requirements, 
 
 ## Explore the homelab
 
-- [Infrastructure topology v1.0](10-architecture-diagrams/conceptual-infrastructure-topology-v1.md) — current hardware, physical topology and experiment-driven service architecture.
+- [Infrastructure topology v1.1](10-architecture-diagrams/conceptual-infrastructure-topology-v1.md) — current hardware, physical topology and experiment-driven service architecture.
 - [Interactive rack layout](https://minirackbuilder.com/b/u9hdyetsrv) — MiniRackBuilder workspace.
 
 ## Purpose and repository boundaries
