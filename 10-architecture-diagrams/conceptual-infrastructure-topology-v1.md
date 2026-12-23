@@ -6,7 +6,7 @@ This is a public overview of acquired or ordered hardware and its potential uses
 
 ## Physical topology
 
-![Execode Home Lab conceptual infrastructure topology v1.1](infrastructure-topology-v1.1.svg)
+![Execode Home Lab conceptual infrastructure topology v1.1](infrastructure-topology-v1.1-full.svg)
 
 *Acquired and ordered hardware; connectivity and service deployment remain subject to validation.*
 
