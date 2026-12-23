@@ -1,8 +1,8 @@
 # Stryker — Network infrastructure commissioning
 
 **Scope approved:** 2026-12-19  
-**Checkpoint:** 2026-12-20 (local session)  
-**Status:** In progress — management and initial switch hardening verified; Ubuntu IPv4, backup and final link verification outstanding.
+**Checkpoint:** 2026-12-22 (local session; logs use UTC)  
+**Status:** Initial Ubuntu network and secure remote-access commissioning passed, including reboot persistence. Broader physical/network qualification remains in progress.
 
 ## Entry baseline
 
@@ -14,9 +14,9 @@ The recovered Stryker desktop has been migrated to the MUSETEX Y6 chassis. Offli
 | --- | --- | --- |
 | Physical topology | Gateway, Windows administration laptop and Stryker connected to managed switch; rack photographed with switch powered on a shelf | Partial: final cabling and mounting acceptance pending |
 | Switch commissioning | MikroTik CRS310-8G+2S+IN, RouterOS 7.21.5 long-term, WinBox 4.5; bridge mode; MAC then IPv4 management verified | Initial management passed |
-| Ubuntu wired network | Console shows wired interface UP with IPv6; no IPv4 shown | Partial |
-| Routing, DNS and service health | Switch DHCP lease, default route, DNS and NTP confirmed; Ubuntu equivalents and wait-online not rechecked | Partial |
-| Security and remote administration | Named switch administrator tested; default account disabled; unused TCP services disabled; WinBox positive and Telnet/SSH negative tests | Initial switch hardening passed; Ubuntu SSH and management access policy pending |
+| Ubuntu wired network | Wired interface UP at 1 Gbps full duplex; persistent DHCPv4 and IPv6 addresses observed | Initial endpoint passed |
+| Routing, DNS and service health | Switch DHCP lease, default route, DNS and NTP confirmed; Ubuntu gateway, external IPv4 and DNS resolution verified; wait-online/service audit pending | Connectivity passed |
+| Security and remote administration | Named switch administrator tested; default account disabled; unused TCP services disabled; WinBox positive and Telnet/SSH negative tests | Initial switch hardening passed; Ubuntu dedicated key-only SSH and local-subnet UFW policy persisted |
 | Document and verify | This checkpoint, command reference and plain-English guide; original default configuration copy reported by owner | Partial: commissioned backup and final verification pending |
 
 ## Physical link troubleshooting
@@ -49,16 +49,35 @@ Disabled unused FTP, Telnet, HTTP, SSH and both API services; HTTPS was already 
 | TCP 23 (Telnet) | Failed as intended; ping succeeded |
 | TCP 22 (switch SSH) | Failed as intended; ping succeeded |
 
-Other disabled management services were verified in configuration, not individually port-tested. This reduces unnecessary listening services but does not establish comprehensive security, firewall policy or management-network isolation. Switch SSH is separate from Ubuntu SSH, which has not yet been tested.
+Other disabled management services were verified in configuration, not individually port-tested. This reduces unnecessary listening services but does not establish comprehensive security, firewall policy or management-network isolation. Switch SSH is separate from Ubuntu SSH, independently commissioned on 2026-12-22.
 
-## Ubuntu endpoint and remaining actions
+## Ubuntu endpoint commissioning — 2026-12-22
 
-The local console on Ubuntu Server 26.04.1 LTS showed a wired interface UP with global and link-local IPv6 but no IPv4 address using `ip -br address`. IPv4 DHCP configuration, routing, DNS, end-to-end connectivity, wait-online and SSH remain unverified. Diagnose with read-only checks before making changes; do not assume the cause of missing IPv4.
+### Network diagnosis and persistent configuration
+
+- Startup reproduced the earlier IPv6-only condition: no IPv4 address or main IPv4 route. Netplan contained an Ethernet identity match and interface name but no DHCPv4 or static IPv4 settings. systemd-networkd reported a Realtek interface at 1 Gbps/full duplex with automatic negotiation and a MikroTik LLDP neighbor. No switch setting was changed.
+- Copied the installer YAML to a .bak file; both 173-byte files were observed with root ownership and mode 600. Enabled only DHCPv4, validated with Netplan generation, applied using a timed trial and checked the lease/default route from a second local console before accepting.
+- Gateway and external IPv4 pings each returned four replies, zero loss; mean latencies approximately 1.10 and 17.16 ms respectively. The external test used a mistyped but resolving hostname, proving DNS resolution and IPv4 reachability, not an HTTP redirect. Reboot restored the DHCP lease and default route; existing IPv6 addresses remained. No static IPv4 was assigned.
+
+### Secure remote administration
+
+- OpenSSH was already installed and socket-activated on TCP 22. Verified server ED25519 fingerprint against the laptop prompt and established initial password-based SSH. UFW was initially inactive with no user rules and IPv6 support configured.
+- Staged default deny inbound/allow outbound and a single local IPv4 subnet SSH allowance. Verified staged rules, enabled UFW, checked its active policy and established a fresh independent SSH session. No broad IPv6 SSH exception was added.
+- Generated a dedicated passphrase-protected ED25519 key, preserving the separate Lab 03 key. Transferred only its public key and verified authorized_keys ownership, file mode 600 and directory mode 700. Server logs confirmed matching public-key authentication.
+- Created a separate early-sorted SSH configuration drop-in; left cloud-init and the original configuration intact. Syntax and effective configuration checks passed before reload: public key enabled and required, password and keyboard-interactive disabled, direct root login disabled. Key login succeeded and password-only login was refused.
+- Rebooted; login without designated key failed, explicit key login succeeded. Final output verified IPv4/routing, active UFW and all five effective SSH settings. A local SSH alias was then tested successfully with the private key passphrase. Alias still depends on the DHCP lease.
+
+### Checkpoint disposition and remaining actions
+
+Initial endpoint networking and secure remote administration are operational and reboot-tested. Keep physical console recovery available. UFW is host-level protection, not a replacement for the planned network firewall. Off-subnet rejection, upstream exposure and IPv6 Internet reachability have not been independently tested; do not infer comprehensive security.
+
+- Review failed units and the earlier network wait-online issue (not rechecked). Review the 60 reported pending Ubuntu updates in a separately approved maintenance activity; no updates performed.
+- DHCP reservation/stable management identity and controlled firewall rejection tests remain pending.
 
 - Replacement cable: verify negotiated link speed and duplex on both endpoints; retain suspect cables separately.
 - Switch backup: user reported capturing the original default configuration; its format and restore test have not been verified. Commissioned backup is deferred until dedicated storage arrives. Preserve an encrypted binary backup and a reviewed non-secret export off the switch; verify integrity and record recovery procedure privately.
 - RouterOS and RouterBOOT updates: deferred until backup and a stable baseline are established, then require explicit approval. No update performed. The displayed available release was not independently reviewed.
-- Finalize switch management addressing and access policy only after recovery is established; verify Ubuntu networking and SSH independently.
+- Finalize switch management addressing and access policy only after recovery is established; review stable endpoint management addressing and outstanding network verification independently.
 - No sustained/unattended operation, new hardware procurement, PKCP storage changes, or numbered Lab 04 work is authorized by this record. The original storage migration, cooling, GPU and legacy backup boundaries remain.
 
 ## Companion learning resources
