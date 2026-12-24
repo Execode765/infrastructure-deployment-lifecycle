@@ -111,3 +111,8 @@ See the [maintenance commands](stryker-network-command-reference.md#l-switch-mai
 Evidence: owner-reported cabling, recovery and cold-start observations; screenshots of Windows, RouterOS and Ubuntu diagnostics. Private network addresses, MACs, SSIDs, account identifiers, credentials, raw configuration and screenshots are intentionally omitted. No further tests or live configuration changes were made by this documentation update.
 
 **Build → Test → Understand → Document → Verify.** Evidence over assumption; one variable at a time.
+
+
+## Stryker endpoint follow-up — 2026-12-23
+
+After the switch maintenance, the physical Ubuntu server completed its own package upgrade and controlled reboot. Fresh SSH login, wired DHCP/routing, active host firewall policy, DNS/external IPv4 connectivity (four replies, zero loss), zero failed units and no remaining package upgrades were observed. See the [Ubuntu maintenance engineering record](../08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md). This supersedes the earlier endpoint connectivity and update recheck items; switch restore testing, cable qualification and broader security testing remain unverified.
