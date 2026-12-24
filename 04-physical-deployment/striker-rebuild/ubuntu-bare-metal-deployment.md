@@ -102,12 +102,16 @@ The single enclosure and the 1 TB NVMe are ordered; receipt, installation, mount
 
 Persistent DHCPv4 restored IPv4 routing and connectivity after a verified Netplan backup. Dedicated ED25519 public-key-only SSH, local-subnet UFW policy and reboot persistence were validated; a laptop alias was tested. See the [network engineering record](../../05-network-infrastructure/stryker-network-commissioning.md) for evidence and procedures. No updates performed.
 
+## Ubuntu maintenance checkpoint (2026-12-23)
+
+Routine package upgrades and controlled reboot completed on Ubuntu 26.04.1 LTS; running kernel 7.0.0-56-generic, zero failed units, no outstanding package updates, successful SSH reconnect, active UFW policy and external IPv4/DNS connectivity verified. The original service timeout was not present in the post-reboot failed-unit list, but was not independently diagnosed. See the [engineering record and command reference](../../08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md). This is a maintenance checkpoint, not a sustained-operation qualification.
+
 ## Commissioning items remaining
 
 - Establish verified case airflow and fan electrical compatibility. The six factory fans and ARGB remain disconnected; short BIOS observations and successful OS installation are not proof of sustained cooling. The open case is a temporary inspection configuration, not a cooling qualification.
 - Resolve safe RTX 2070 power delivery: obtain the exact PSU-compatible cable or evaluate the spare 600 W PSU using its native PCIe leads. No dedicated GPU installation, driver verification, VRAM validation or inference test is claimed.
-- Initial wired networking through the managed switch is operational; no Wi-Fi card is required. See the [network commissioning record](../../05-network-infrastructure/stryker-network-commissioning.md). Recheck link, address assignment, connectivity, failed units and the network wait-online service.
-- SSH hardening verified; review Secure Boot and 60 reported pending Ubuntu updates in separately approved maintenance. Stable DHCP identity and off-subnet firewall rejection tests remain pending.
+- Initial wired networking through the managed switch is operational; no Wi-Fi card is required. See the [network commissioning record](../../05-network-infrastructure/stryker-network-commissioning.md). Final physical link qualification and targeted network wait-online review remain pending; address assignment, external connectivity and failed units rechecked successfully on December 23.
+- SSH hardening verified; review Secure Boot; the earlier reported pending Ubuntu updates were addressed during December 23 maintenance. Stable DHCP identity and off-subnet firewall rejection tests remain pending.
 - After the planned enclosure migration, verify repeated cold starts, AC-loss recovery behavior, storage persistence and controlled thermal stability before unattended operation or sustained workloads.
 - Preserve and back up the removed legacy storage; defer second-NVMe allocation until its role is defined.
 
