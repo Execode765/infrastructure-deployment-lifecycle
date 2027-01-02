@@ -117,3 +117,33 @@ The final current-input search returned no output. No standard current sensor wa
 | PSU and RTX 2070 integration | Deferred; candidate PSU has reportedly suitable connectors, exact compatibility and condition require verification before installation |
 
 Do not reuse modular PSU cables across incompatible supplies. Verify GPU power connectors, PSU specifications, cable compatibility and cooling before GPU commissioning. No new purchase, hardware certification, unattended operation or numbered Lab 04 roadmap change is implied by this record. No additional hardware was purchased for this troubleshooting session.
+
+## Session closeout: comparative electrical research and peripheral validation (2027-01-01)
+
+**Disposition:** Active cooling fault-isolation session closed by owner decision after successful functional testing. The electrical qualification item is deferred and remains unverified; session closure is not an approval for sustained operation of the experimental six-fan load, GPU commissioning, or unattended operation.
+
+### Comparative fan-header electrical research
+
+| Source | Finding | Evidence classification |
+| --- | --- | --- |
+| [MSI FAQ 2264, May 30, 2016](https://fr.msi.com/faq/2264) | Z97 Gaming 5 system-fan connector maximum current is 1 A | Manufacturer confirmation, different Z97-series model |
+| [MSI general motherboard connector guide](https://us.msi.com/blog/what-are-the-functions-of-motherboard-ports-and-headers/) | Standard SYS_FAN supports 1 A cooling fans; SYS_FANX is separately described as 2 A | General manufacturer guidance, not model-specific |
+| [Z97S SLI Krait Edition discussion, December 4, 2015](https://forums.tomshardware.com/threads/how-many-case-fans-can-the-msi-z97s-sli-krait-edition-motherboard-support.2517476/) | Participants cite 1 A as a common limit but note MSI does not specify the exact motherboard rating | Community reference, not independent confirmation |
+| [Exact motherboard manual, fan power connectors](https://www.manualsdir.com/manuals/467019/msi-z97s-sli-krait-edition-manual.html?page=36), [MSI product specifications](https://www.msi.com/Motherboard/Z97S-SLI-Krait-Edition/Specification) | Fan-header voltage, control/pin functions and header count available; no maximum current specified in the consulted sections | Exact model, current rating unavailable |
+
+The 1 A value is a comparative reference only. Using the previously documented MUSETEX motor rating of up to 0.1 A per fan, six fans have a calculated aggregate rating of 0.6 A (7.2 W at 12 V). A hypothetical 1 A/12 W header would imply 60% utilization and 0.4 A remaining nominal capacity; actual header capacity, shared electrical limits, startup current and load margin have not been verified. Do not use the comparison to certify electrical safety or treat the hypothetical margin as measured. SATA lighting power was unnecessary for observed motor rotation; lighting did not illuminate in earlier tests and is deferred.
+
+### Front-panel and timekeeping checks
+
+- HD Audio connected to JAUD1; two Intel audio controllers enumerated via `lspci | grep -i audio`. Physical jack playback/recording tests deferred by owner.
+- Front USB 3.0 cable connected to JUSB3. PNY USB 2.0 flash drive enumerated in the blue front port using `lsusb` and `lsusb -t`, at 480 Mbps through the xHCI controller. Basic power/data enumeration passed. USB 3.0 SuperSpeed and storage performance were not tested.
+- Connecting the separate front USB 2.0 harness at JUSB1 resulted in boot followed by shutdown; disconnecting it restored observed normal boot behavior. Leave that cable isolated; JUSB2 is untested and is not to be used as a workaround. Similar symptoms in the original chassis are noted, but the motherboard, cable, port and other possible root causes remain unproven.
+- Front Type-C is deferred because the board lacks the native internal Type-C header.
+- `timedatectl` confirmed UTC system timezone, synchronized clock, active NTP, RTC maintained in UTC and system/RTC readings within one second at the sample. BIOS time was consistent with UTC; no clock changes required.
+- The JMicron USB storage enclosure also enumerated at 480 Mbps at that snapshot. Its connection path and any performance impact are deferred for investigation; no storage changes were made.
+
+### Closure and reopening criteria
+
+Active troubleshooting is concluded; retain the known-good cooler-only configuration for supervised lab work until the experimental fan chain is electrically qualified. Reopen cooling validation when exact header specifications or reliable measurement become available, or before sustained operation with the factory fans or installation of a GPU. Repeated cold-start and CPU/GPU thermal/airflow testing remain outstanding. Suspect USB 2.0 wiring remains isolated; ARGB, HD Audio testing, USB SuperSpeed verification and USB-C are deferred unless a demonstrated requirement arises.
+
+The observed functional success does not justify motherboard replacement or authorize new purchases. Lab 04 remains the next numbered lab priority; PSU and GPU integration remain separate future controlled changes.
