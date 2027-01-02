@@ -27,8 +27,11 @@ This repository is the source of truth for **physical hardware and its lifecycle
 
 ## Current tracked work
 
+> **Physical node cluster checkpoint (2027-01-02):** Labs 01–04 are complete within approved scopes. The owner approved a Z2-first commissioning roadmap; Z2 and Arduino receipt confirmed by owner, while both EliteDesk Minis remain in transit. Physical acceptance is pending. See the [approved roadmap v1.0](01-planning/physical-node-cluster-roadmap.md) and [reusable node acceptance template](04-physical-deployment/physical-node-cluster/node-acceptance-template.md). This supersedes earlier tentative Mini placement statements without rewriting the historical rack baseline.
+
 | Workstream | Document | Verified status |
 | --- | --- | --- |
+| Physical node cluster | [Approved commissioning roadmap v1.0](01-planning/physical-node-cluster-roadmap.md) | Planning approved; Node 02 pilot validation next; Nodes 01 and 03 awaiting delivery |
 | 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | [Owner-approved layout baseline, revision 12](04-physical-deployment/mini-server-rack/rack-layout-baseline.md); physical acceptance and node commissioning pending |
 | Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
 | Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); six stock fans passed a short functional test; electrical and sustained thermal qualification pending |
@@ -57,7 +60,7 @@ This repository is the source of truth for **physical hardware and its lifecycle
 - Follow the Hardware Acquisition Principles below.
 - **An unresolved peripheral should not compromise a validated subsystem.** Preserve the known-good configuration until electrical compatibility and integration risks are understood.
 - Never delegate the competency you are actively trying to develop; delegate repetitive surrounding work.
-- Lab 04 of the Local LLM Infrastructure Lab remains the next technical priority. This new repository is an administrative improvement, not a roadmap change.
+- Labs 01–04 of the Local LLM Infrastructure Lab are complete within approved scopes. Physical node commissioning is the approved next workstream; preserve the working monitoring baseline and defer optional telemetry.
 - Public portfolio: do not publish credentials, serial numbers, private network addresses/configuration details, recovery data, account numbers or employer-specific infrastructure information.
 - Do not manufacture test evidence or retroactively mark work complete. Preserve historical source reports and explicitly identify uncertainties.
 
