@@ -2,7 +2,8 @@
 
 **Approved:** 2027-01-02 (owner decision: Z2-first, incremental commissioning)  
 **Status:** Approved planning baseline; physical validation not yet performed.  
-**Scope:** CMP-004, CMP-005 and CMP-006. No numbered lab or procurement change.
+**Scope:** CMP-004, CMP-005 and CMP-006. No numbered lab or procurement change.  
+**Lifecycle amendment (2027-01-02):** Stryker decommissioned; no change to phase sequence or gates. See [retirement decision](../09-lifecycle-management/2027-01-02-stryker-decommissioning.md).
 
 ## Objective
 
@@ -16,7 +17,7 @@ Establish a repeatable hardware acceptance and commissioning process using the a
 | CMP-004 — HP EliteDesk 800 G5 Mini | 01 | In transit, owner-reported; estimated January 5 delivery, not guaranteed; receipt and acceptance pending |
 | CMP-005 — HP EliteDesk 800 G5 Mini | 03 | In transit, owner-reported; estimated January 5 delivery, not guaranteed; receipt and acceptance pending |
 | CMP-007 — Arduino VENTUNO Q | Independent | Owner confirms received; commissioning deferred |
-| CMP-002 — Stryker | Independent | Existing Ubuntu/SSH baseline preserved; six case fans rotate on SYSFAN3 at fixed 100% setting, SATA lighting disconnected; electrical and sustained thermal qualification pending |
+| CMP-002 — Stryker | Independent | Decommissioned/offline; prior Ubuntu/SSH results historical; external Ubuntu storage reported preserved; restoration unverified; not a cluster dependency |
 | ASUS ROG Strix / Lab-Admin VM | Administration | Existing Labs 01–04 completed within approved scopes; Prometheus and Grafana functioning at the documented final checkpoint |
 
 The December 23 rack layout and topology remain historical baselines. Earlier owner-reported Mini placement is superseded by the January 2 receipt clarification; neither Mini is physically received or installed. Verify actual form factors, CPU, RAM, storage, adapters, mounting, physical patch-panel/PDU labels and port mapping rather than assuming a catalog listing or builder model is correct.
@@ -44,11 +45,11 @@ Pilot evidence informs the template; later nodes receive their own evidence and 
 
 ## Scope boundaries and deferred initiatives
 
-- Stryker factory fan functionality restored; ARGB lighting and full sustained thermal/electrical acceptance remain separate deferred work.
-- Corsair RM1000x 1000W (CP-9020271-NA) acquisition deferred. RTX 2070 in possession; Quadro RTX 5000 in transit. Neither GPU is authorized for installation; resolve suitable PSU/cabling first. Do not mix incompatible modular PSU cables.
+- Stryker legacy platform retired; discontinue its cooling/PSU integration work. Root cause remains unconfirmed; retain hardware and external storage for preservation and potential validated reuse.
+- Future independent AI host: deferred preconfigured expandable newer DDR4/DDR5 platform, preferably without a GPU. RTX 2070 in possession; Quadro RTX 5000 in transit. Neither GPU is authorized for installation; verify host, PSU, connectors and cooling first. A 1000 W supply remains a candidate only; no purchase authorized. Do not mix incompatible modular PSU cables.
 - Mechanical drive inventory, integrity testing and benchmarking; additional 1 TB SSD acquisition; centralized AI inference monitoring; Arduino commissioning remain deferred.
 - OPNsense virtual firewall and n8n are future evaluation items, not prerequisites. No gateway replacement or fixed service placement authorized.
-- Preserve completed labs, existing network management, Stryker secure access and current monitoring. No new hardware dependency or purchases authorized.
+- Preserve completed labs, existing network management, historical Stryker configuration/data and current monitoring baseline. No new hardware dependency or purchases authorized.
 
 ## Documentation and guardrails
 

@@ -1,8 +1,10 @@
 # Stryker — MUSETEX Y6 migration
 
 **Initial migration checkpoint:** 2026-12-13  
-**Latest checkpoint:** 2027-01-01 (local time)  
+**Latest historical migration checkpoint:** 2027-01-01 (local time)  
 **Status:** Initial physical migration, BIOS validation and offline Ubuntu Server deployment passed; six factory fans passed a short functional test on 2027-01-01; electrical/load qualification and operational commissioning remain incomplete.
+
+> **Subsequent disposition (2027-01-02):** Stryker decommissioned following loss of power-on response. See the [retirement decision](../../09-lifecycle-management/2027-01-02-stryker-decommissioning.md) for current status and evidence limits. The observations below are historical; further legacy cooling and GPU integration are no longer planned.
 
 See the [bare-metal deployment record](ubuntu-bare-metal-deployment.md) for the latest OS, storage and boot validation. The sections below retain the original migration observations.
 

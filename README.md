@@ -2,7 +2,9 @@
 
 Public engineering portfolio for physical homelab infrastructure: requirements, acquisition decisions, asset inventory, hardware restoration, deployment, troubleshooting, maintenance, and eventual retirement.
 
-> **Stryker cooling checkpoint (2027-01-01):** Six factory fans (three top, three side) rotated during a short functional test with SYSFAN3 set to 100% fixed speed and SATA lighting power disconnected. The exact header current limit, electrical load compatibility, repeatable startup and sustained thermal qualification remain unverified; this is not an operationally commissioned cooling configuration. Temporary Linux `nct6775` driver loading expanded motherboard telemetry; no standard current sensor was exposed. See the [fan investigation and telemetry checkpoint](04-physical-deployment/striker-rebuild/musetex-y6-migration.md#follow-up-factory-fan-functional-test-and-linux-hardware-telemetry-2027-01-01). PSU and GPU integration remain deferred; the numbered lab roadmap is unchanged.
+> **Stryker retirement (2027-01-02):** Owner-approved decommissioning following complete loss of power-on response, including after a spare PSU swap. Motherboard failure is suspected; cause unconfirmed. External Ubuntu storage is reported preserved; restore verification pending. Future AI host acquisition is deferred; the Z2-first physical cluster roadmap and purchasing freeze remain intact. See the [decommissioning decision](09-lifecycle-management/2027-01-02-stryker-decommissioning.md).
+
+> **Historical Stryker cooling checkpoint (2027-01-01):** Six factory fans (three top, three side) rotated during a short functional test with SYSFAN3 set to 100% fixed speed and SATA lighting power disconnected. The exact header current limit, electrical load compatibility, repeatable startup and sustained thermal qualification remain unverified; this is not an operationally commissioned cooling configuration. Temporary Linux `nct6775` driver loading expanded motherboard telemetry; no standard current sensor was exposed. See the [fan investigation and telemetry checkpoint](04-physical-deployment/striker-rebuild/musetex-y6-migration.md#follow-up-factory-fan-functional-test-and-linux-hardware-telemetry-2027-01-01). PSU and GPU integration remain deferred; the numbered lab roadmap is unchanged.
 
 > **Ubuntu maintenance checkpoint (2026-12-23):** Stryker updated within Ubuntu 26.04.1 LTS (kernel 7.0.0-56); reboot, SSH, package integrity, host firewall status, service health and external IPv4/DNS connectivity verified. No outstanding package updates were listed. See [engineering record, command reference and plain-English summary](08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md). This also records the post-switch endpoint connectivity recheck. The companion Lab-Admin VM maintenance is [documented separately](https://github.com/Execode765/local-llm-infrastructure-lab/blob/main/labs/lab-03-ubuntu-server/lab-admin-maintenance-2026-12-23.md); the numbered lab roadmap remains unchanged.
 
@@ -16,9 +18,9 @@ Public engineering portfolio for physical homelab infrastructure: requirements, 
 
 ![Execode Home Lab conceptual infrastructure topology v1.1](10-architecture-diagrams/infrastructure-topology-v1.1-full.svg)
 
-*Acquired and ordered hardware; connectivity and service deployment remain subject to validation.*
+*Historical December 23 topology baseline; Stryker is now decommissioned. Current receipt and acceptance status is in the [cluster roadmap](01-planning/physical-node-cluster-roadmap.md).*
 
-- [Infrastructure topology v1.1](10-architecture-diagrams/conceptual-infrastructure-topology-v1.md) — current hardware, physical topology and experiment-driven service architecture.
+- [Infrastructure topology v1.1](10-architecture-diagrams/conceptual-infrastructure-topology-v1.md) — historical hardware and conceptual service architecture; see the current lifecycle records for status.
 - [Interactive rack layout](https://minirackbuilder.com/b/u9hdyetsrv) — MiniRackBuilder workspace.
 
 ## Purpose and repository boundaries
@@ -33,10 +35,10 @@ This repository is the source of truth for **physical hardware and its lifecycle
 | --- | --- | --- |
 | Physical node cluster | [Approved commissioning roadmap v1.0](01-planning/physical-node-cluster-roadmap.md) | Planning approved; Node 02 pilot validation next; Nodes 01 and 03 awaiting delivery |
 | 12U mini rack | [DeskPi RackMate T2 acquisition record](03-hardware-acquisition/deskpi-rackmate-t2.md) | [Owner-approved layout baseline, revision 12](04-physical-deployment/mini-server-rack/rack-layout-baseline.md); physical acceptance and node commissioning pending |
-| Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Initial recovery documented; original fault root cause not proven; subsequent migration recorded separately |
-| Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Migration and initial BIOS validation passed](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); six stock fans passed a short functional test; electrical and sustained thermal qualification pending |
-| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Offline OS and warm reboot verified; powered-enclosure cold start repeated; initial wired IPv4/IPv6 and secure SSH operational; December 23 package maintenance and post-reboot service-health check passed; storage migration, full boot qualification, cooling and GPU integration pending |
-| Network infrastructure | [Stryker commissioning record](05-network-infrastructure/stryker-network-commissioning.md) · [Command reference](05-network-infrastructure/stryker-network-command-reference.md) · [Plain-English guide](05-network-infrastructure/stryker-network-commissioning-explained.md) | Initial switch management, Ubuntu IPv4, SSH and UFW persistence verified; switch backup and upgrade completed 2026-12-23; cable replacement, stable addressing and further security tests pending |
+| Striker legacy desktop | [Original recovery report](04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) | Historical recovery documented; decommissioned 2027-01-02; [retirement record](09-lifecycle-management/2027-01-02-stryker-decommissioning.md) |
+| Stryker replacement chassis | [MUSETEX Y6 acquisition record](03-hardware-acquisition/musetex-y6-stryker.md) | [Historical migration and initial BIOS validation](04-physical-deployment/striker-rebuild/musetex-y6-migration.md); legacy platform retired; chassis/component reuse subject to validation |
+| Stryker bare-metal Linux | [Ubuntu Server deployment record](04-physical-deployment/striker-rebuild/ubuntu-bare-metal-deployment.md) | Historical OS/network commissioning passed within scope; host offline/decommissioned; external OS storage reported preserved; integrity and future-host recovery unverified |
+| Network infrastructure | [Stryker commissioning record](05-network-infrastructure/stryker-network-commissioning.md) · [Command reference](05-network-infrastructure/stryker-network-command-reference.md) · [Plain-English guide](05-network-infrastructure/stryker-network-commissioning-explained.md) | Initial switch management, Ubuntu IPv4, SSH and UFW persistence verified; switch backup and upgrade completed 2026-12-23; cable replacement, stable addressing and further security tests pending; Stryker endpoint offline |
 | Legacy hardware and spare drives | [Original salvage research](01-planning/hardware-salvage-and-repurposing.md) | Historical preliminary research; inventory and decisions require verification |
 | Rogue restoration | [Rogue status](04-physical-deployment/rogue-restoration/README.md) | Preliminary planning; physical recovery not claimed |
 | Inventory | [Provisional asset register](02-asset-inventory/README.md) | Labels, condition and specifications to be verified |
@@ -97,7 +99,7 @@ Hardware acquisition should follow demonstrated requirements rather than anticip
 - `05-network-infrastructure/` — [Stryker network commissioning](05-network-infrastructure/stryker-network-commissioning.md), [command reference](05-network-infrastructure/stryker-network-command-reference.md), [concepts explained](05-network-infrastructure/stryker-network-commissioning-explained.md)
 - `06-storage-infrastructure/`, `07-power-and-cooling/` — Created when actual work warrants them
 - `08-maintenance-and-troubleshooting/` — [Stryker Ubuntu maintenance checkpoint](08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md)
-- `09-lifecycle-management/` — Created when actual work warrants it
+- `09-lifecycle-management/` — [Stryker decommissioning and deferred AI host acquisition](09-lifecycle-management/2027-01-02-stryker-decommissioning.md)
 - `10-architecture-diagrams/` — Versioned infrastructure topology and conceptual service architecture
 
 ## Technical references

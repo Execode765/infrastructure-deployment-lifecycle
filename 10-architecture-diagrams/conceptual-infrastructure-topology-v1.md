@@ -2,6 +2,8 @@
 
 **Baseline:** 2026-12-23 · MiniRackBuilder revision 12
 
+> **Current-status notice (2027-01-02):** This diagram and its tables preserve the December 23 historical baseline. Stryker is now [decommissioned/offline](../09-lifecycle-management/2027-01-02-stryker-decommissioning.md); Z2 and Arduino receipt are owner-confirmed, both Minis remain in transit, and physical acceptance is pending. See the [current Z2-first roadmap](../01-planning/physical-node-cluster-roadmap.md). No new AI host is authorized.
+
 This is a public overview of acquired or ordered hardware and its potential uses, not a claim that all equipment is received, connected or commissioned. No hypothetical future hardware is included.
 
 ## Physical topology
