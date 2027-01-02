@@ -68,6 +68,7 @@ All hardware acquisitions shall follow a deliberate, competency-driven approach 
 1. **A sale is a reason to research, not a reason to purchase.**
 2. **Never purchase a component whose usefulness depends on another unapproved purchase.**
 3. **Acquire hardware to satisfy a defined technical requirement or develop a specific competency.**
+4. **Upgrade infrastructure when demonstrated operational requirements exceed existing capabilities, not simply because better hardware exists.**
 
 Infrastructure expansion should occur incrementally, allowing sufficient time for deployment, configuration, testing, troubleshooting, documentation and competency development before introducing additional complexity.
 
